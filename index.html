@@ -416,7 +416,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
             <div style="display:flex;gap:4px;background:#eef2f7;border-radius:12px;padding:4px;margin-bottom:8px">
               <div onClick="{{ setLieuDom }}" style="{{ orTabDom }}">Domicile · ville</div>
               <div onClick="{{ setLieuEs }}" style="{{ orTabEs }}">ES non ESR</div>
-              <div onClick="{{ setLieuEsr }}" style="{{ orTabEsr }}">ESR d’emblée</div>
+              <div onClick="{{ setLieuEsr }}" style="{{ orTabEsr }}">ESR (CHU Réunion)</div>
             </div>
             <div style="display:flex;flex-direction:column;gap:7px">
               <sc-for list="{{ orItems }}" as="x" hint-placeholder-count="0">
@@ -586,7 +586,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
             <div style="display:flex;gap:4px;background:#eef2f7;border-radius:12px;padding:4px;margin-bottom:8px">
               <div onClick="{{ setLieuDom }}" style="{{ orTabDom }}">Domicile · ville</div>
               <div onClick="{{ setLieuEs }}" style="{{ orTabEs }}">ES non ESR</div>
-              <div onClick="{{ setLieuEsr }}" style="{{ orTabEsr }}">ESR d’emblée</div>
+              <div onClick="{{ setLieuEsr }}" style="{{ orTabEsr }}">ESR (CHU Réunion)</div>
             </div>
             <div style="display:flex;flex-direction:column;gap:7px">
               <sc-for list="{{ orItems }}" as="x" hint-placeholder-count="0">
@@ -776,6 +776,24 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
                   <div onClick="{{ it.onClick }}" style="{{ it.style }}"><div style="{{ it.pic }}"></div><span style="flex:1;min-width:0">{{ it.label }}</span><div style="{{ it.cb }}">{{ it.mark }}</div></div>
                 </sc-for>
               </div>
+              <sc-if value="{{ gxHasMap }}">
+                <div onClick="{{ toggleCartePeste }}" style="display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:12px;border:1.5px dashed #94a3b5;cursor:pointer;font-size:13px;font-weight:600;color:#0057a8"><span style="{{ P.ib_map }}"></span><span style="flex:1">{{ cartePesteLbl }}</span><span style="font-size:12px;color:#5b6b7e;font-weight:500">aide</span></div>
+                <sc-if value="{{ cartePeste }}">
+                  <div style="margin-top:10px;border:1px solid #eceff3;border-radius:14px;padding:12px;background:#fbfcfd">
+                    <div style="font-size:12.5px;color:#92400e;background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:9px 11px;line-height:1.5"><b>Aide à l’interrogatoire, pas une liste de zones à risque.</b> Aucune liste officielle de districts n’est publiée par SpF ; un district absent de la carte n’est pas sans risque. Liste de référence : Division de lutte contre la peste / Laboratoire central de la peste (Madagascar).</div>
+                    <a href="assets/carte-peste-madagascar.svg" target="_blank" rel="noopener"><img src="assets/carte-peste-madagascar.svg" alt="Carte de Madagascar : districts cités pour la peste, 2011-2026" style="display:block;width:100%;max-width:360px;margin:12px auto 0" /></a>
+                    <div style="font-size:12px;font-weight:700;color:#0f2d52;margin:10px 0 4px">Zoom : Analamanga, Itasy, Bongolava, Vakinankaratra</div>
+                    <a href="assets/carte-peste-zoom.svg" target="_blank" rel="noopener"><img src="assets/carte-peste-zoom.svg" alt="Zoom sur la région d’Antananarivo" style="display:block;width:100%;border-radius:8px" /></a>
+                    <div style="display:flex;flex-direction:column;gap:5px;margin-top:10px">
+                      <sc-for list="{{ pesteLeg }}" as="l" hint-placeholder-count="0"><div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#334155"><span style="{{ l.st }}"></span>{{ l.l }}</div></sc-for>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:6px;margin-top:12px;border-top:1px solid #eceff3;padding-top:10px">
+                      <sc-for list="{{ pesteDist }}" as="d" hint-placeholder-count="0"><div style="display:flex;gap:8px;font-size:12.5px;line-height:1.4"><span style="{{ d.st }};margin-top:3px"></span><div><b style="color:#0f2d52">{{ d.t }}</b><span style="color:#64748b">{{ d.r }}</span><br><span style="color:#475569">{{ d.note }}</span></div></div></sc-for>
+                    </div>
+                    <div style="font-size:12px;color:#5b6b7e;margin-top:10px;line-height:1.5">Source : revue « La peste à Madagascar 2011-2026 » (SMIT, 28/11/2026) — 15 districts cités sur 115 ; limites administratives officielles (mdg_admin_boundaries). Touchez une carte pour l’agrandir.</div>
+                  </div>
+                </sc-if>
+              </sc-if>
               <div style="display:flex;gap:9px;margin-top:16px">
                 <div onClick="{{ gxExpNone }}" style="flex:1;padding:14px;border-radius:14px;border:1.5px solid #dfe5ec;background:#fff;text-align:center;font-size:14px;font-weight:600;color:#475569;cursor:pointer">Aucune exposition</div>
                 <div onClick="{{ gxExpNext }}" style="{{ gxExpBtn }}">{{ gxExpLabel }}</div>
@@ -822,7 +840,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
             <div style="display:flex;gap:4px;background:#eef2f7;border-radius:12px;padding:4px;margin-bottom:8px">
               <div onClick="{{ setLieuDom }}" style="{{ orTabDom }}">Domicile · ville</div>
               <div onClick="{{ setLieuEs }}" style="{{ orTabEs }}">ES non ESR</div>
-              <div onClick="{{ setLieuEsr }}" style="{{ orTabEsr }}">ESR d’emblée</div>
+              <div onClick="{{ setLieuEsr }}" style="{{ orTabEsr }}">ESR (CHU Réunion)</div>
             </div>
             <div style="display:flex;flex-direction:column;gap:7px">
               <sc-for list="{{ orItems }}" as="x" hint-placeholder-count="0">
@@ -1710,6 +1728,7 @@ class Component extends DCLogic {
       ...this.orientVals(),
       ...this.glossVals(),
       ...this.paysVals(),
+      ...this.pesteMapVals(),
       P: this.P, isEbola: s.agent==='eb', isFhcc: s.agent==='fhcc',
       openFhcc1:this.openFhcc1, openFhcc2:this.openFhcc2, tabFhcc1:this.tabFhcc1, tabFhcc2:this.tabFhcc2,
       spfTitle:this.spfDef().title, spfSub:this.spfDef().sub, spfDoc:this.spfDef().doc, spfDocLabel:this.spfDef().docLabel,
@@ -1780,7 +1799,7 @@ class Component extends DCLogic {
     peste:{ q:'Forme clinique', help:'La forme pulmonaire est très contagieuse (gouttelettes) dès les symptômes et jusqu’à 3 jours après un traitement efficace.',
       opts:[{k:'pulm',l:'Forme pulmonaire',sub:'Toux, expectoration, hémoptysie, dyspnée',ic:'lungs'},{k:'bub',l:'Forme bubonique ou septicémique',sub:'Bubon, sepsis — sans signe respiratoire',ic:'stethoscope'}] } };
   gxA(){ return this.GX[this.state.gx]||this.GX.hanta; }
-  startGx(k){ this.setState({ebLieu:'dom',gx:k,gxSym:[],gxExp:[],gxSub:null,screen:'gx_clin'}); this.scrollTop(); }
+  startGx(k){ this.setState({cartePeste:false,ebLieu:'dom',gx:k,gxSym:[],gxExp:[],gxSub:null,screen:'gx_clin'}); this.scrollTop(); }
   startHanta = ()=>this.startGx('hanta');
   startPeste = ()=>this.startGx('peste');
   startFvr = ()=>this.startGx('fvr');
@@ -1878,8 +1897,10 @@ class Component extends DCLogic {
       {ic:'r_test_pipe',h:'<b>Pas de prélèvement avant le transfert</b>. Si un prélèvement a déjà été fait : prévenir le laboratoire, circuit dédié, pas de pneumatique.'},
       {ic:'s_users',h:'Tracer les personnels et patients exposés ; prévenir l’EOH de l’établissement.'},
       {ic:'a_map_pin',h:'★ <b>Patient à Mayotte</b> : gestion autonome du REB à Mayotte — appeler l’astreinte infectiologue REB de Mayotte et l’ARS Mayotte. Pas d’appel systématique à l’astreinte REB de La Réunion.'} ]},
-    esr:{ tab:'ESR d’emblée', items:[
-      {ic:'a_door',h:'<b>Aux urgences du CHU Nord</b> : isolement immédiat, masque chirurgical patient, aucun contact direct ; appel de l’astreinte REB.'},
+    esr:{ tab:'ESR (CHU Réunion)', items:[
+      {ic:'a_door',h:'<b>Urgences CHU Nord</b> : isolement immédiat en <b>chambre NRBC de l’UHCD</b>, masque chirurgical patient, aucun contact direct ; appel de l’astreinte REB.'},
+      {ic:'a_door',h:'<b>Urgences CHU Sud</b> : isolement immédiat (box dédié porte fermée, masque chirurgical patient, aucun contact direct) ; appel de l’astreinte REB.'},
+      {ic:'s_phone',h:'★ CHU Sud : <b>transfert via le SAMU-Centre 15</b> vers la chambre NRBC de l’UHCD du CHU Nord, <b>après validation par l’infectiologue REB</b>.',tel:'15'},
       {ic:'s_building_hospital',h:'★ <b>24 premières heures en chambre NRBC de l’UHCD</b> (urgences CHU Nord), pour tout cas possible.'},
       {ic:'s_phone',h:'<b>Astreinte REB CHU Nord</b> — classement du cas ; si le cas possible est retenu, l’infectiologue REB <b>active l’UIS</b> du SMIT (SMIT-REB-001).',tel:'0692267651'},
       {ic:'s_bell_ringing',h:'★ Arbre d’alerte : cadre superviseur REB, biologiste LSB3, administrateur de garde, EOH, ARS OI (SMIT-REB-001).'},
@@ -1930,6 +1951,12 @@ class Component extends DCLogic {
     if(!synced) return DEF[k]||DEF.eb;
     if(k==='eb') return 'Zones synchronisées — '+(m.source||'source distante')+(m.updated?' · màj '+fmt(m.updated):'');
     const p=(m.per||{})[k]||{}; return 'Zones synchronisées — '+(p.source||'source distante')+(p.updated?' · màj '+fmt(p.updated):''); }
+  PESTE_DISTRICTS = [{"n": 1, "d": "Antananarivo-Renivohitra", "r": "Analamanga", "c": "hist", "note": "Foyer historique ; épidémie urbaine de 2017"}, {"n": 2, "d": "Ambohidratrimo", "r": "Analamanga", "c": "hist", "note": "Foyer historique (périphérie de la capitale)"}, {"n": 3, "d": "Miarinarivo", "r": "Itasy", "c": "hist", "note": "Foyer historique"}, {"n": 4, "d": "Tsiroanomandidy", "r": "Bongolava", "c": "hist", "note": "Foyer historique ; 1er cas de la flambée de 2014"}, {"n": 5, "d": "Arivonimamo", "r": "Itasy", "c": "ep", "note": "2021 : 22 cas dont 19 pulmonaires, 8 décès"}, {"n": 6, "d": "Faratsiho", "r": "Vakinankaratra", "c": "ep", "note": "2013 : 22 cas pulmonaires, souche strepto-résistante"}, {"n": 7, "d": "Fenoarivobe", "r": "Bongolava", "c": "ep", "note": "2022 : peste pulmonaire communautaire"}, {"n": 8, "d": "Ankazobe", "r": "Analamanga", "c": "s26c", "note": "2026 : cas confirmé ; district du cas index de 2017"}, {"n": 9, "d": "Anjozorobe", "r": "Analamanga", "c": "s26c", "note": "2026 : cas confirmé"}, {"n": 10, "d": "Toamasina I", "r": "Atsinanana", "c": "ep", "note": "2017 : 2e foyer urbain de peste pulmonaire"}, {"n": 11, "d": "Ambositra", "r": "Amoron’i Mania", "c": "s26d", "note": "Foyer historique ; décès pulmonaire en janv. 2026"}, {"n": 12, "d": "Ambohimahasoa", "r": "Haute Matsiatra", "c": "s26c", "note": "2026 : cas confirmé"}, {"n": 13, "d": "Iakora", "r": "Ihorombe", "c": "ep", "note": "2016 : foyer bubonique hors zone connue"}, {"n": 14, "d": "Befotaka", "r": "Atsimo-Atsinanana", "c": "ep", "note": "2016 : foyer bubonique hors zone connue"}, {"n": 15, "d": "Midongy-Atsimo", "r": "Atsimo-Atsinanana", "c": "s26s", "note": "Oct. 2026 : alerte, 5 suspects, ~200 contacts"}];
+  PESTE_CATS = {"hist": ["#64748b", 0.55, "Foyer historique (1998-2016)"], "ep": ["#2563eb", 0.25, "Épisode notable (2013-2022)"], "s26c": ["#dc2626", 0.75, "2026 : cas confirmé"], "s26d": ["#dc2626", 0.45, "2026 : décès rapporté (non confirmé)"], "s26s": ["#dc2626", 0.22, "2026 : alerte, cas suspects"]};
+  toggleCartePeste = ()=>this.setState(s=>({cartePeste:!s.cartePeste}));
+  pesteMapVals(){ const C=this.PESTE_CATS, sw=(c)=>'display:inline-block;flex-shrink:0;width:14px;height:11px;border-radius:2px;border:1px solid rgba(51,65,85,.45);background:'+C[c][0]+';opacity:'+Math.max(C[c][1],.35);
+    return { gxHasMap:this.state.gx==='peste', cartePeste:!!this.state.cartePeste, toggleCartePeste:this.toggleCartePeste, cartePesteLbl:(this.state.cartePeste?'Masquer':'Voir')+' la carte des districts cités à Madagascar',
+      pesteLeg:Object.keys(C).map(c=>({l:C[c][2],st:sw(c)})), pesteDist:this.PESTE_DISTRICTS.map(x=>({t:x.n+'. '+x.d,r:' · '+x.r,note:x.note,st:sw(x.c)})) }; }
   setResult(r){ this.setState({lastResult:r}); }
   now(){ const d=new Date(); const p=n=>String(n).padStart(2,'0'); return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' '+p(d.getHours())+'h'+p(d.getMinutes()); }
 

@@ -2,7 +2,7 @@
    Cache "shell" pour fonctionnement hors-ligne une fois l'app installée.
    Les données de zones (.json) sont en "réseau d'abord" pour toujours
    récupérer la dernière mise à jour, avec repli sur le cache hors-ligne. */
-const CACHE = 'triage-reb-v25';
+const CACHE = 'triage-reb-v27';
 const CORE = [
   './',
   './index.html',
@@ -12,7 +12,9 @@ const CORE = [
   './assets/logo_mark.png',
   './assets/icon-192.png',
   './assets/icon-512.png',
-  './assets/icon-maskable-512.png'
+  './assets/icon-maskable-512.png',
+  './assets/carte-peste-madagascar.svg',
+  './assets/carte-peste-zoom.svg'
 ];
 
 self.addEventListener('install', (e) => {
