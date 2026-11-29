@@ -59,3 +59,6 @@ Pour forcer le rafraîchissement complet du cache après une mise à jour de `in
 
 Sur l'appareil, recharger avec **Ctrl + Maj + R** (ordinateur) ou fermer/rouvrir
 l'app **deux fois** (mobile) pour que le nouveau service worker prenne le relais.
+
+## Crédits
+Pictogrammes : [Tabler Icons](https://tabler.io/icons) (licence MIT, © Paweł Kuna), intégrés en SVG dans `index.html` — aucun chargement externe, fonctionnement hors ligne conservé.
