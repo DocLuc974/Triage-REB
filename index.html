@@ -37,6 +37,7 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans
 @media (min-width:1100px) and (display-mode:browser){
   #reb-app-bg{padding:0 !important;align-items:stretch !important;height:100vh;min-height:0 !important;background:#e9edf2 !important}
   #reb-left,#reb-right{display:flex !important}
+  #reb-fab{display:none !important}
   #reb-phone{flex:1 1 auto !important;width:auto !important;max-width:720px;background:#fff !important;border-radius:0 !important;padding:0 !important;box-shadow:0 0 0 1px #dfe5ec !important}
   #reb-screen{height:100vh !important;border-radius:0 !important}
   #reb-statusbar{display:none !important}
@@ -70,39 +71,44 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   <!-- ===== Poste de travail : colonne gauche ===== -->
   <div id="reb-left" style="display:none;flex-direction:column;width:250px;flex:none;background:#fff;border-right:1px solid #dfe5ec;height:100vh;overflow-y:auto;padding:20px 14px 16px">
     <img src="assets/logo_horizontal.png" alt="REB RUN — CHU La Réunion" style="display:block;width:100%;max-width:200px;height:auto;margin:0 auto 20px" />
-    <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#94a3b5;margin:0 8px 6px">Nouvelle évaluation</div>
+    <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#5b6b7e;margin:0 8px 6px">Nouvelle évaluation</div>
     <div style="display:flex;flex-direction:column;gap:2px">
       <sc-for list="{{ fhvCards }}" as="a" hint-placeholder-count="4">
         <div onClick="{{ a.onClick }}" style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;cursor:pointer" style-hover="background:#f1f4f8">
           <span style="{{ a.dot }}"></span>
-          <div style="min-width:0"><div style="font-size:13.5px;font-weight:700;color:#0f2d52">{{ a.short }}</div><div style="font-size:11px;color:#64748b;line-height:1.3">{{ a.full }}</div></div>
+          <div style="min-width:0"><div style="font-size:13.5px;font-weight:700;color:#0f2d52">{{ a.short }}</div><div style="font-size:12px;color:#64748b;line-height:1.3">{{ a.full }}</div></div>
         </div>
       </sc-for>
       <div onClick="{{ startMers }}" style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;cursor:pointer" style-hover="background:#f1f4f8">
         <span style="display:block;width:16px;height:16px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px #ccfbf1;flex-shrink:0"></span>
-        <div><div style="font-size:13.5px;font-weight:700;color:#0f2d52">MERS-CoV</div><div style="font-size:11px;color:#64748b">Respiratoire émergent</div></div>
+        <div><div style="font-size:13.5px;font-weight:700;color:#0f2d52">MERS-CoV</div><div style="font-size:12px;color:#64748b">Respiratoire émergent</div></div>
       </div>
       <div onClick="{{ startMpox }}" style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;cursor:pointer" style-hover="background:#f1f4f8">
         <span style="display:block;width:16px;height:16px;border-radius:50%;background:#7c3aed;box-shadow:0 0 0 4px #ede9fe;flex-shrink:0"></span>
-        <div><div style="font-size:13.5px;font-weight:700;color:#0f2d52">Mpox / Variole</div><div style="font-size:11px;color:#64748b">Orthopoxvirose éruptive</div></div>
+        <div><div style="font-size:13.5px;font-weight:700;color:#0f2d52">Mpox / Variole</div><div style="font-size:12px;color:#64748b">Orthopoxvirose éruptive</div></div>
       </div>
       <div onClick="{{ startHanta }}" style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;cursor:pointer" style-hover="background:#f1f4f8">
         <span style="display:block;width:16px;height:16px;border-radius:50%;background:#92400e;box-shadow:0 0 0 4px #fde8d0;flex-shrink:0"></span>
-        <div><div style="font-size:13.5px;font-weight:700;color:#0f2d52">Hantavirus</div><div style="font-size:11px;color:#64748b">Zoonose — rongeurs</div></div>
+        <div><div style="font-size:13.5px;font-weight:700;color:#0f2d52">Hantavirus</div><div style="font-size:12px;color:#64748b">Zoonose — rongeurs</div></div>
       </div>
       <div onClick="{{ startFvr }}" style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;cursor:pointer" style-hover="background:#f1f4f8">
         <span style="display:block;width:16px;height:16px;border-radius:50%;background:#0e7490;box-shadow:0 0 0 4px #cffafe;flex-shrink:0"></span>
-        <div><div style="font-size:13.5px;font-weight:700;color:#0f2d52">Fièvre de la vallée du Rift</div><div style="font-size:11px;color:#64748b">Zoonose — bétail, moustiques</div></div>
+        <div><div style="font-size:13.5px;font-weight:700;color:#0f2d52">Fièvre de la vallée du Rift</div><div style="font-size:12px;color:#64748b">Zoonose — bétail, moustiques</div></div>
+      </div>
+      <div onClick="{{ startPeste }}" style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;cursor:pointer" style-hover="background:#f1f4f8">
+        <span style="display:block;width:16px;height:16px;border-radius:50%;background:#7f1d1d;box-shadow:0 0 0 4px #fee2e2;flex-shrink:0"></span>
+        <div><div style="font-size:13.5px;font-weight:700;color:#0f2d52">Peste</div><div style="font-size:12px;color:#64748b">Zoonose — puces, rongeurs</div></div>
       </div>
     </div>
-    <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#94a3b5;margin:18px 8px 6px">Aide au recueil · Ebola</div>
+    <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#5b6b7e;margin:18px 8px 6px">Aide au recueil · Ebola</div>
     <div style="display:flex;flex-direction:column;gap:2px">
       <div onClick="{{ openInterp }}" style="padding:9px 10px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;color:#0057a8" style-hover="background:#f1f4f8">Questions traduites EN · Lingala</div>
       <div onClick="{{ openSpf }}" style="padding:9px 10px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;color:#0057a8" style-hover="background:#f1f4f8">Questionnaire de classement SPF</div>
       <div onClick="{{ goSettings }}" style="padding:9px 10px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;color:#0057a8" style-hover="background:#f1f4f8">Zones à risque &amp; paramètres</div>
       <div onClick="{{ openGloss }}" style="padding:9px 10px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;color:#0057a8" style-hover="background:#f1f4f8">Abréviations</div>
+      <div onClick="{{ openPays }}" style="padding:9px 10px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;color:#0057a8" style-hover="background:#f1f4f8">Je ne sais pas quel agent</div>
     </div>
-    <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#94a3b5;margin:18px 8px 6px">Questionnaires SpF · FHCC</div>
+    <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#5b6b7e;margin:18px 8px 6px">Questionnaires SpF · FHCC</div>
     <div style="display:flex;flex-direction:column;gap:2px">
       <div onClick="{{ openFhcc1 }}" style="padding:9px 10px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;color:#9d174d" style-hover="background:#f1f4f8">Fiche 1 · Cas possible / confirmé</div>
       <div onClick="{{ openFhcc2 }}" style="padding:9px 10px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;color:#9d174d" style-hover="background:#f1f4f8">Fiche 2 · Contact / co-exposé</div>
@@ -147,7 +153,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
         </sc-if>
         <div style="flex:1;min-width:0">
           <div style="font-size:16px;font-weight:700;color:#0f2d52;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ barTitle }}</div>
-          <div style="font-size:11px;color:#8a99ab;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ barSub }}</div>
+          <div style="font-size:12px;color:#5b6b7e;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ barSub }}</div>
         </div>
         <sc-if value="{{ notGloss }}">
           <div onClick="{{ openGloss }}" title="Abréviations" style="width:38px;height:38px;border-radius:11px;background:#f1f4f8;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer"><span style="{{ P.x_abc }};width:22px;height:22px"></span></div>
@@ -189,6 +195,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
         <sc-if value="{{ show.home }}" hint-placeholder-val="{{ true }}">
           <div style="padding:18px 16px 26px">
             <img src="assets/logo_horizontal.png" alt="REB RUN — CHU La Réunion · ESRR" style="display:block;width:100%;max-width:280px;height:auto;margin:8px auto 20px" />
+            <div onClick="{{ goSettings }}" style="{{ syncBox }}"><span style="{{ syncIco }}"></span><span style="flex:1;min-width:0">{{ syncTxt }}</span></div>
             <sc-if value="{{ veille }}" hint-placeholder-val="{{ true }}">
               <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
                 <div style="display:inline-flex;align-items:center;gap:7px;background:#fff5f5;border:1px solid #fca5a5;color:#c0392b;padding:6px 11px;border-radius:30px;font-size:12px;font-weight:600">
@@ -201,41 +208,50 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
             <div style="font-size:13.5px;color:#64748b;margin-top:6px;line-height:1.5">Sélectionnez l'agent biologique pour lancer le classement du cas selon la définition en vigueur.</div>
 
             <!-- FHV group -->
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#c0392b;margin:20px 0 10px;display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:#dc2626"></span>Fièvres hémorragiques virales · REB</div>
+            <div onClick="{{ openPays }}" style="display:flex;align-items:center;gap:12px;background:#fff;border:1.5px dashed #94a3b5;border-radius:16px;padding:13px 14px;margin-top:16px;cursor:pointer">
+              <div style="{{ P.s_plane_departure }}"></div>
+              <div style="flex:1;min-width:0"><div style="font-size:14.5px;font-weight:700;color:#0f2d52">Je ne sais pas quel agent</div><div style="font-size:12px;color:#64748b;margin-top:2px">Fièvre au retour : partir du pays de séjour</div></div>
+              <div style="font-size:20px;color:#94a3b5">›</div>
+            </div>
+            <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#c0392b;margin:20px 0 10px;display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:#dc2626"></span>Fièvres hémorragiques virales · REB</div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
               <sc-for list="{{ fhvCards }}" as="a" hint-placeholder-count="4">
                 <div onClick="{{ a.onClick }}" style="background:#fff;border:1px solid #eceff3;border-radius:16px;padding:14px;cursor:pointer;box-shadow:0 1px 3px rgba(16,42,77,.05)">
                   <span style="{{ a.dot }}"></span>
                   <div style="font-size:14.5px;font-weight:700;color:#0f2d52;margin-top:11px;line-height:1.2">{{ a.short }}</div>
-                  <div style="font-size:11px;color:#5b6b7e;margin-top:3px;line-height:1.3">{{ a.full }}</div>
-                  <div style="font-size:10px;color:#a3afbd;margin-top:2px;line-height:1.2">{{ a.family }}</div>
+                  <div style="font-size:12px;color:#5b6b7e;margin-top:3px;line-height:1.3">{{ a.full }}</div>
+                  <div style="font-size:12px;color:#a3afbd;margin-top:2px;line-height:1.2">{{ a.family }}</div>
                 </div>
               </sc-for>
             </div>
 
             <!-- Respiratoire / éruptif -->
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#0d9488;margin:20px 0 10px;display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:#0d9488"></span>Respiratoire · éruptif</div>
+            <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#0d9488;margin:20px 0 10px;display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:#0d9488"></span>Respiratoire · éruptif</div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
               <div onClick="{{ startMers }}" style="background:#fff;border:1px solid #eceff3;border-radius:16px;padding:14px;cursor:pointer;box-shadow:0 1px 3px rgba(16,42,77,.05)">
                 <span style="display:block;width:16px;height:16px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px #ccfbf1"></span>
-                <div style="font-size:15.5px;font-weight:700;color:#0f2d52;margin-top:12px">MERS-CoV</div><div style="font-size:12px;color:#64748b;margin-top:2px;line-height:1.35">Coronavirus du Moyen-Orient</div><div style="font-size:11px;color:#94a3b5;margin-top:3px">Définition SpF 2024</div>
+                <div style="font-size:15.5px;font-weight:700;color:#0f2d52;margin-top:12px">MERS-CoV</div><div style="font-size:12px;color:#64748b;margin-top:2px;line-height:1.35">Coronavirus du Moyen-Orient</div><div style="font-size:12px;color:#5b6b7e;margin-top:3px">Définition SpF 2024</div>
               </div>
               <div onClick="{{ startMpox }}" style="background:#fff;border:1px solid #eceff3;border-radius:16px;padding:14px;cursor:pointer;box-shadow:0 1px 3px rgba(16,42,77,.05)">
                 <span style="display:block;width:16px;height:16px;border-radius:50%;background:#7c3aed;box-shadow:0 0 0 4px #ede9fe"></span>
-                <div style="font-size:15.5px;font-weight:700;color:#0f2d52;margin-top:12px">Mpox / Variole</div><div style="font-size:12px;color:#64748b;margin-top:2px;line-height:1.35">Orthopoxvirus · clades I et II</div><div style="font-size:11px;color:#94a3b5;margin-top:3px">Respiratoire / contact</div>
+                <div style="font-size:15.5px;font-weight:700;color:#0f2d52;margin-top:12px">Mpox / Variole</div><div style="font-size:12px;color:#64748b;margin-top:2px;line-height:1.35">Orthopoxvirus · clades I et II</div><div style="font-size:12px;color:#5b6b7e;margin-top:3px">Respiratoire / contact</div>
               </div>
             </div>
 
             <!-- Zoonoses -->
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#92400e;margin:16px 0 10px;display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:#92400e"></span>Zoonoses — rongeurs, bétail</div>
+            <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#92400e;margin:16px 0 10px;display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:#92400e"></span>Zoonoses — rongeurs, bétail, puces</div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
               <div onClick="{{ startHanta }}" style="background:#fff;border:1px solid #eceff3;border-radius:16px;padding:14px;cursor:pointer;box-shadow:0 1px 3px rgba(16,42,77,.05)">
                 <span style="display:block;width:16px;height:16px;border-radius:50%;background:#92400e;box-shadow:0 0 0 4px #fde8d0"></span>
-                <div style="font-size:15.5px;font-weight:700;color:#0f2d52;margin-top:12px">Hantavirus</div><div style="font-size:12px;color:#64748b;margin-top:2px;line-height:1.35">FHSR · syndrome cardiopulmonaire</div><div style="font-size:11px;color:#94a3b5;margin-top:3px">COREB 16/09/2026</div>
+                <div style="font-size:15.5px;font-weight:700;color:#0f2d52;margin-top:12px">Hantavirus</div><div style="font-size:12px;color:#64748b;margin-top:2px;line-height:1.35">FHSR · syndrome cardiopulmonaire</div><div style="font-size:12px;color:#5b6b7e;margin-top:3px">COREB 16/09/2026</div>
               </div>
               <div onClick="{{ startFvr }}" style="background:#fff;border:1px solid #eceff3;border-radius:16px;padding:14px;cursor:pointer;box-shadow:0 1px 3px rgba(16,42,77,.05)">
                 <span style="display:block;width:16px;height:16px;border-radius:50%;background:#0e7490;box-shadow:0 0 0 4px #cffafe"></span>
-                <div style="font-size:15.5px;font-weight:700;color:#0f2d52;margin-top:12px">FVR</div><div style="font-size:12px;color:#64748b;margin-top:2px;line-height:1.35">Fièvre de la vallée du Rift</div><div style="font-size:11px;color:#94a3b5;margin-top:3px">COREB 31/03/2026</div>
+                <div style="font-size:15.5px;font-weight:700;color:#0f2d52;margin-top:12px">FVR</div><div style="font-size:12px;color:#64748b;margin-top:2px;line-height:1.35">Fièvre de la vallée du Rift</div><div style="font-size:12px;color:#5b6b7e;margin-top:3px">COREB 31/03/2026</div>
+              </div>
+              <div onClick="{{ startPeste }}" style="background:#fff;border:1px solid #eceff3;border-radius:16px;padding:14px;cursor:pointer;box-shadow:0 1px 3px rgba(16,42,77,.05)">
+                <span style="display:block;width:16px;height:16px;border-radius:50%;background:#7f1d1d;box-shadow:0 0 0 4px #fee2e2"></span>
+                <div style="font-size:15.5px;font-weight:700;color:#0f2d52;margin-top:12px">Peste</div><div style="font-size:12px;color:#64748b;margin-top:2px;line-height:1.35">Yersinia pestis · Madagascar</div><div style="font-size:12px;color:#5b6b7e;margin-top:3px">DGS / COREB 18/07/2024</div>
               </div>
             </div>
 
@@ -250,35 +266,35 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
               </div>
             </div>
 
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#0057a8;margin:22px 0 10px;display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:#0057a8"></span>Aide au recueil · Ebola</div>
+            <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#0057a8;margin:22px 0 10px;display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:#0057a8"></span>Aide au recueil · Ebola</div>
             <div style="background:#fff;border:1px solid #eceff3;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(16,42,77,.05)">
               <div onClick="{{ openInterp }}" style="display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer">
-                <div style="width:42px;height:42px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10.5px;font-weight:700;color:#1d4ed8;letter-spacing:.3px">EN·LN</div>
-                <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:700;color:#0f2d52">Questions patient traduites</div><div style="font-size:11.5px;color:#64748b;margin-top:2px;line-height:1.35">Anglais · Lingala — réponses oui / non</div></div>
+                <div style="width:42px;height:42px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;font-weight:700;color:#1d4ed8;letter-spacing:.3px">EN·LN</div>
+                <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:700;color:#0f2d52">Questions patient traduites</div><div style="font-size:12px;color:#64748b;margin-top:2px;line-height:1.35">Anglais · Lingala — réponses oui / non</div></div>
                 <div style="font-size:20px;color:#cbd5e1">›</div>
               </div>
               <div onClick="{{ openSpf }}" style="display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer;border-top:1px solid #f1f4f8">
-                <div style="width:42px;height:42px;border-radius:12px;background:#f1f4f8;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;font-weight:700;color:#0f2d52;letter-spacing:.3px">SPF</div>
-                <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:700;color:#0f2d52">Questionnaire de classement</div><div style="font-size:11.5px;color:#64748b;margin-top:2px;line-height:1.35">Recueil structuré · résumé à copier</div></div>
+                <div style="width:42px;height:42px;border-radius:12px;background:#f1f4f8;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;font-weight:700;color:#0f2d52;letter-spacing:.3px">SPF</div>
+                <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:700;color:#0f2d52">Questionnaire de classement</div><div style="font-size:12px;color:#64748b;margin-top:2px;line-height:1.35">Recueil structuré · résumé à copier</div></div>
                 <div style="font-size:20px;color:#cbd5e1">›</div>
               </div>
             </div>
 
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#9d174d;margin:22px 0 10px;display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:#9d174d"></span>Questionnaires SpF · FHCC</div>
+            <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#9d174d;margin:22px 0 10px;display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:#9d174d"></span>Questionnaires SpF · FHCC</div>
             <div style="background:#fff;border:1px solid #eceff3;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(16,42,77,.05)">
               <div onClick="{{ openFhcc1 }}" style="display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer">
-                <div style="width:42px;height:42px;border-radius:12px;background:#fdf2f8;border:1px solid #fbcfe8;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;font-weight:700;color:#9d174d">F1</div>
-                <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:700;color:#0f2d52">Cas possible / confirmé</div><div style="font-size:11.5px;color:#64748b;margin-top:2px;line-height:1.35">Expositions, clinique, prélèvements, classement</div></div>
+                <div style="width:42px;height:42px;border-radius:12px;background:#fdf2f8;border:1px solid #fbcfe8;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;font-weight:700;color:#9d174d">F1</div>
+                <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:700;color:#0f2d52">Cas possible / confirmé</div><div style="font-size:12px;color:#64748b;margin-top:2px;line-height:1.35">Expositions, clinique, prélèvements, classement</div></div>
                 <div style="font-size:20px;color:#cbd5e1">›</div>
               </div>
               <div onClick="{{ openFhcc2 }}" style="display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer;border-top:1px solid #f1f4f8">
-                <div style="width:42px;height:42px;border-radius:12px;background:#fdf2f8;border:1px solid #fbcfe8;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;font-weight:700;color:#9d174d">F2</div>
-                <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:700;color:#0f2d52">Personne-contact / co-exposée</div><div style="font-size:11.5px;color:#64748b;margin-top:2px;line-height:1.35">Cas confirmé · suivi 14 jours</div></div>
+                <div style="width:42px;height:42px;border-radius:12px;background:#fdf2f8;border:1px solid #fbcfe8;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;font-weight:700;color:#9d174d">F2</div>
+                <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:700;color:#0f2d52">Personne-contact / co-exposée</div><div style="font-size:12px;color:#64748b;margin-top:2px;line-height:1.35">Cas confirmé · suivi 14 jours</div></div>
                 <div style="font-size:20px;color:#cbd5e1">›</div>
               </div>
             </div>
 
-            <div style="text-align:center;font-size:10.5px;color:#9aa7b6;margin-top:22px;line-height:1.6">{{ etab }} · SMIT · Unité REB — ESR Océan Indien<br>Aide à la décision — ne se substitue pas à l'avis de l'infectiologue référent</div>
+            <div style="text-align:center;font-size:12px;color:#5b6b7e;margin-top:22px;line-height:1.6">{{ etab }} · SMIT · Unité REB — ESR Océan Indien<br>Aide à la décision — ne se substitue pas à l'avis de l'infectiologue référent</div>
           </div>
         </sc-if>
 
@@ -287,7 +303,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
           <div style="padding:16px 14px 24px">
             <sc-if value="{{ isEbola }}">
               <div onClick="{{ openInterp }}" style="display:flex;align-items:center;gap:10px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:13px;padding:10px 12px;margin-bottom:11px;cursor:pointer">
-                <span style="flex-shrink:0;font-size:10px;font-weight:700;color:#fff;background:#1d4ed8;border-radius:7px;padding:5px 7px">EN·LN</span>
+                <span style="flex-shrink:0;font-size:12px;font-weight:700;color:#fff;background:#1d4ed8;border-radius:7px;padding:5px 7px">EN·LN</span>
                 <span style="flex:1;min-width:0;font-size:12.5px;color:#1d4ed8;line-height:1.35"><b>Patient non francophone&nbsp;?</b> Questions traduites anglais / lingala</span>
                 <span style="font-size:18px;color:#93c5fd">›</span>
               </div>
@@ -313,15 +329,16 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
           <div style="padding:16px 14px 24px">
             <div style="background:#fff;border:1px solid #eceff3;border-radius:18px;padding:18px;box-shadow:0 1px 3px rgba(16,42,77,.05)">
               <div style="font-size:17px;font-weight:700;color:#0f2d52;line-height:1.35">Retour d'une <span style="color:#dc2626">zone de circulation</span> du virus dans les {{ ag.windowTxt }} derniers jours&nbsp;?</div>
-              <div style="display:flex;align-items:center;gap:7px;font-size:11.5px;color:#92702a;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 11px;margin:13px 0"><span style="{{ P.ig_world }};width:15px;height:15px;vertical-align:-3px"></span> {{ zoneUpdate }}</div>
+              <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:#92702a;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 11px;margin:13px 0"><span style="{{ P.ig_world }};width:15px;height:15px;vertical-align:-3px"></span> {{ zoneUpdate }}</div>
+              <div style="font-size:12px;color:#64748b;margin:0 0 8px;line-height:1.45">Facultatif : touchez la ou les zones concernées si elles sont connues — elles apparaîtront dans la fiche résumé.</div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px">
                 <sc-for list="{{ ebZoneCards }}" as="z" hint-placeholder-count="4">
-                  <div style="{{ z.box }}"><div style="{{ z.tagStyle }}">{{ z.tag }}</div><div style="font-size:14px;font-weight:600;color:#1a2230;margin-top:2px">{{ z.name }}</div><div style="font-size:11px;color:#7a8a9a;margin-top:1px">{{ z.cap }}</div></div>
+                  <div onClick="{{ z.onClick }}" style="{{ z.box }}"><div style="{{ z.mkStyle }}">{{ z.mk }}</div><div style="{{ z.tagStyle }}">{{ z.tag }}</div><div style="font-size:14px;font-weight:600;color:#1a2230;margin-top:2px">{{ z.name }}</div><div style="font-size:12px;color:#5b6b7e;margin-top:1px">{{ z.cap }}</div></div>
                 </sc-for>
               </div>
               <div style="display:flex;gap:9px">
                 <div onClick="{{ ebZoneNo }}" style="flex:1;padding:14px;border-radius:14px;border:1.5px solid #dfe5ec;background:#fff;text-align:center;font-size:14px;font-weight:600;color:#475569;cursor:pointer">Non</div>
-                <div onClick="{{ ebZoneYes }}" style="flex:1;padding:14px;border-radius:14px;border:none;background:#0057a8;text-align:center;font-size:14px;font-weight:600;color:#fff;cursor:pointer;box-shadow:0 2px 8px rgba(0,87,168,.25)">Oui — ≤ {{ ag.windowTxt }} j</div>
+                <div onClick="{{ ebZoneYes }}" style="flex:1;padding:14px;border-radius:14px;border:none;background:#0057a8;text-align:center;font-size:14px;font-weight:600;color:#fff;cursor:pointer;box-shadow:0 2px 8px rgba(0,87,168,.25)">{{ ebZoneYesLbl }}</div>
               </div>
             </div>
           </div>
@@ -337,17 +354,17 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
             <div style="background:#fff;border:1px solid #eceff3;border-radius:18px;padding:18px;box-shadow:0 1px 3px rgba(16,42,77,.05)">
               <div style="font-size:16px;font-weight:700;color:#0f2d52;line-height:1.35;margin-bottom:13px">Au moins un critère de cas <span style="color:#dc2626">possible</span>&nbsp;?</div>
 
-              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#c0392b;margin-bottom:8px">Voie A — Exposition à risque établie</div>
+              <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#c0392b;margin-bottom:8px">Voie A — Exposition à risque établie</div>
               <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:15px">
                 <sc-for list="{{ ebExpItems }}" as="it" hint-placeholder-count="0">
                   <div onClick="{{ it.onClick }}" style="{{ it.style }}"><div style="{{ it.pic }}"></div><span style="flex:1;min-width:0">{{ it.label }}</span><div style="{{ it.cb }}">{{ it.mark }}</div></div>
                 </sc-for>
               </div>
 
-              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#d97706;margin-bottom:8px">Voie B — Exposition impossible à évaluer</div>
+              <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#d97706;margin-bottom:8px">Voie B — Exposition impossible à évaluer</div>
               <div onClick="{{ toggleVB }}" style="{{ vbStyle }}"><div style="{{ P.s_help }}"></div><span style="flex:1;min-width:0">Interrogatoire impossible <b>ou</b> exposition à un cas suspect / possible non encore classé</span><div style="{{ vbCb }}">{{ vbMark }}</div></div>
 
-              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#d97706;margin:15px 0 8px">Voie C — Triade clinique sans exposition certaine</div>
+              <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#d97706;margin:15px 0 8px">Voie C — Triade clinique sans exposition certaine</div>
               <div onClick="{{ toggleVC }}" style="{{ vcStyle }}"><div style="{{ P.s_droplet }}"></div><span style="flex:1;min-width:0"><b>Fièvre</b> + <b>signes généraux</b> + <b>hémorragie</b> (digestive, gingivale, épistaxis, purpura…)</span><div style="{{ vcCb }}">{{ vcMark }}</div></div>
 
               <div style="display:flex;gap:9px;margin-top:17px">
@@ -387,7 +404,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
           <div style="padding:16px 14px 26px">
             <div style="background:#fef2f2;border:1.5px solid #dc2626;border-radius:16px;padding:18px 16px;text-align:center"><div style="{{ P.h_red }}"></div><div style="font-size:12px;font-weight:700;color:#b91c1c;letter-spacing:.2px">{{ ag.name }}</div><div style="font-size:25px;font-weight:800;color:#991b1b;margin-top:2px;line-height:1.15">Cas possible</div><div style="{{ ebProfChip }}">{{ ebHeroTitle }}</div><div style="font-size:13px;color:#475569;margin-top:7px;line-height:1.5">{{ ebHeroSub }}</div></div>
 
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#94a3b5;margin:18px 0 9px">Actions immédiates</div>
+            <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#5b6b7e;margin:18px 0 9px">Actions immédiates</div>
             <div style="display:flex;flex-direction:column;gap:7px">
               <div style="display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #eceff3;border-radius:12px;padding:8px 10px 8px 8px;font-size:13px;color:#1a2230;line-height:1.45"><div style="{{ P.a_door }}"></div><div style="flex:1;min-width:0"><b>Isolement</b> — chambre seule, porte fermée, matériel dédié</div></div>
               <div style="display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #eceff3;border-radius:12px;padding:8px 10px 8px 8px;font-size:13px;color:#1a2230;line-height:1.45"><div style="{{ P.s_phone }}"></div><div style="flex:1;min-width:0"><b>Astreinte REB CHU Nord</b> — infectiologue REB · <span style="white-space:nowrap">06 92 26 76 51</span></div><a href="tel:0692267651" style="flex-shrink:0;text-decoration:none;display:inline-flex;align-items:center;gap:5px;background:#0057a8;color:#fff;font-size:12.5px;font-weight:600;border-radius:10px;padding:9px 11px"><span style="{{ P.iw_phone }};width:15px;height:15px;vertical-align:-2px"></span>Appeler</a></div>
@@ -395,7 +412,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
               <div style="display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #eceff3;border-radius:12px;padding:8px 10px 8px 8px;font-size:13px;color:#1a2230;line-height:1.45"><div style="{{ P.r_test_pipe }}"></div><div style="flex:1;min-width:0"><b>Prélèvement CNR FHV</b> — RT-PCR, après validation infectiologue</div></div>
             </div>
 
-                        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#94a3b5;margin:18px 0 9px">Orientation — où se trouve le patient&nbsp;?</div>
+                        <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#5b6b7e;margin:18px 0 9px">Orientation — où se trouve le patient&nbsp;?</div>
             <div style="display:flex;gap:4px;background:#eef2f7;border-radius:12px;padding:4px;margin-bottom:8px">
               <div onClick="{{ setLieuDom }}" style="{{ orTabDom }}">Domicile · ville</div>
               <div onClick="{{ setLieuEs }}" style="{{ orTabEs }}">ES non ESR</div>
@@ -406,26 +423,26 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
                 <div style="display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #eceff3;border-radius:12px;padding:8px 10px 8px 8px;font-size:13px;color:#1a2230;line-height:1.45"><div style="{{ x.pic }}"></div><div style="flex:1;min-width:0"><sc-for list="{{ x.segs }}" as="g" hint-placeholder-count="0"><span style="{{ g.st }}">{{ g.t }}</span></sc-for></div><sc-if value="{{ x.hasTel }}"><a href="{{ x.href }}" style="flex-shrink:0;text-decoration:none;display:inline-flex;align-items:center;gap:5px;background:#0057a8;color:#fff;font-size:12.5px;font-weight:600;border-radius:10px;padding:9px 11px"><span style="{{ P.iw_phone }};width:15px;height:15px;vertical-align:-2px"></span>Appeler</a></sc-if></div>
               </sc-for>
             </div>
-            <div style="font-size:10.5px;color:#9aa7b6;margin-top:7px;line-height:1.5">D’après la procédure générique COREB (orienter, transporter, confirmer), les fiches COREB et les protocoles SMIT-REB-001 et 011. ★ = organisation locale CHU Réunion.</div>
+            <div style="font-size:12px;color:#5b6b7e;margin-top:7px;line-height:1.5">D’après la procédure générique COREB (orienter, transporter, confirmer), les fiches COREB et les protocoles SMIT-REB-001 et 011. ★ = organisation locale CHU Réunion.</div>
 
             <div style="background:#0f2d52;border-radius:16px;padding:16px;margin-top:16px">
-              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#7fb0e8;margin-bottom:11px">EPI groupe 4 — {{ ebEpiLabel }}</div>
+              <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#7fb0e8;margin-bottom:11px">EPI groupe 4 — {{ ebEpiLabel }}</div>
               <div style="display:flex;flex-wrap:wrap;gap:6px">
                 <sc-for list="{{ ebEpiItems }}" as="e" hint-placeholder-count="7">
                   <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:6px 12px;font-size:12px;color:#e6eef8">{{ e }}</div>
                 </sc-for>
               </div>
-              <div style="font-size:11px;color:rgba(180,210,250,.65);margin-top:11px;line-height:1.5"><span style="{{ P.iy_alert_triangle }};width:14px;height:14px;vertical-align:-2px"></span> Habillage / déshabillage encadré · Ne jamais intervenir seul · Réf. fiche COREB Ebola 28/10/2026</div>
+              <div style="font-size:12px;color:rgba(180,210,250,.65);margin-top:11px;line-height:1.5"><span style="{{ P.iy_alert_triangle }};width:14px;height:14px;vertical-align:-2px"></span> Habillage / déshabillage encadré · Ne jamais intervenir seul · Réf. fiche COREB Ebola 28/10/2026</div>
             </div>
 
             <!-- cas-contact table -->
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#94a3b5;margin:18px 0 9px">Évaluation des sujets-contacts</div>
+            <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#5b6b7e;margin:18px 0 9px">Évaluation des sujets-contacts</div>
             <div style="display:flex;flex-direction:column;gap:8px">
               <sc-for list="{{ contactRows }}" as="r" hint-placeholder-count="3">
                 <div style="{{ r.box }}">
                   <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="{{ r.dot }}"></span><span style="font-size:13px;font-weight:700;color:#1a2230">{{ r.level }}</span></div>
                   <div style="font-size:12px;color:#475569;line-height:1.45">{{ r.def }}</div>
-                  <div style="font-size:11.5px;color:#64748b;line-height:1.45;margin-top:5px"><b style="color:#1a2230">CAT&nbsp;:</b> {{ r.cat }}</div>
+                  <div style="font-size:12px;color:#64748b;line-height:1.45;margin-top:5px"><b style="color:#1a2230">CAT&nbsp;:</b> {{ r.cat }}</div>
                 </div>
               </sc-for>
             </div>
@@ -440,20 +457,20 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
             </div>
             <sc-if value="{{ isEbola }}">
               <div onClick="{{ openSpf }}" style="display:flex;align-items:center;gap:11px;margin-top:9px;background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:14px;padding:12px 14px;cursor:pointer">
-                <span style="flex-shrink:0;font-size:10.5px;font-weight:700;color:#fff;background:#0057a8;border-radius:7px;padding:5px 7px">SPF</span>
-                <span style="flex:1;min-width:0;font-size:13px;color:#0f2d52;line-height:1.35"><b>Questionnaire de classement SPF</b><br><span style="font-size:11.5px;color:#64748b">Recueil à transmettre avant discussion du classement</span></span>
+                <span style="flex-shrink:0;font-size:12px;font-weight:700;color:#fff;background:#0057a8;border-radius:7px;padding:5px 7px">SPF</span>
+                <span style="flex:1;min-width:0;font-size:13px;color:#0f2d52;line-height:1.35"><b>Questionnaire de classement SPF</b><br><span style="font-size:12px;color:#64748b">Recueil à transmettre avant discussion du classement</span></span>
                 <span style="font-size:18px;color:#93c5fd">›</span>
               </div>
             </sc-if>
             <sc-if value="{{ isFhcc }}">
               <div onClick="{{ openFhcc1 }}" style="display:flex;align-items:center;gap:11px;margin-top:9px;background:#fdf2f8;border:1.5px solid #fbcfe8;border-radius:14px;padding:12px 14px;cursor:pointer">
-                <span style="flex-shrink:0;font-size:10.5px;font-weight:700;color:#fff;background:#9d174d;border-radius:7px;padding:5px 7px">SpF</span>
-                <span style="flex:1;min-width:0;font-size:13px;color:#0f2d52;line-height:1.35"><b>FHCC fiche 1 · Questionnaire cas possible</b><br><span style="font-size:11.5px;color:#64748b">À débuter dès le classement en cas possible</span></span>
+                <span style="flex-shrink:0;font-size:12px;font-weight:700;color:#fff;background:#9d174d;border-radius:7px;padding:5px 7px">SpF</span>
+                <span style="flex:1;min-width:0;font-size:13px;color:#0f2d52;line-height:1.35"><b>FHCC fiche 1 · Questionnaire cas possible</b><br><span style="font-size:12px;color:#64748b">À débuter dès le classement en cas possible</span></span>
                 <span style="font-size:18px;color:#f9a8d4">›</span>
               </div>
               <div onClick="{{ openFhcc2 }}" style="display:flex;align-items:center;gap:11px;margin-top:9px;background:#fff;border:1.5px solid #fbcfe8;border-radius:14px;padding:12px 14px;cursor:pointer">
-                <span style="flex-shrink:0;font-size:10.5px;font-weight:700;color:#9d174d;background:#fdf2f8;border:1px solid #fbcfe8;border-radius:7px;padding:4px 7px">SpF</span>
-                <span style="flex:1;min-width:0;font-size:13px;color:#0f2d52;line-height:1.35"><b>FHCC fiche 2 · Contacts / co-exposés</b><br><span style="font-size:11.5px;color:#64748b">Uniquement si le cas est confirmé</span></span>
+                <span style="flex-shrink:0;font-size:12px;font-weight:700;color:#9d174d;background:#fdf2f8;border:1px solid #fbcfe8;border-radius:7px;padding:4px 7px">SpF</span>
+                <span style="flex:1;min-width:0;font-size:13px;color:#0f2d52;line-height:1.35"><b>FHCC fiche 2 · Contacts / co-exposés</b><br><span style="font-size:12px;color:#64748b">Uniquement si le cas est confirmé</span></span>
                 <span style="font-size:18px;color:#f9a8d4">›</span>
               </div>
             </sc-if>
@@ -486,7 +503,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
               <div style="font-size:19px;font-weight:700;color:#0f2d52;line-height:1.25">Évaluation d'un cas suspect MERS-CoV</div>
               <div style="font-size:13px;color:#64748b;margin-top:7px;line-height:1.55">Applique la définition de cas Santé publique France (10/06/2024) pour orienter le classement en <b>cas possible</b>.</div>
               <div style="background:#eff6ff;border-left:3px solid #2563eb;border-radius:10px;padding:12px 13px;margin:14px 0;font-size:12.5px;color:#1d4ed8;line-height:1.5"><b>Fenêtre d'exposition&nbsp;:</b> les expositions à risque sont évaluées dans les <b>14 jours</b> précédant les symptômes.</div>
-              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#0d9488;margin-bottom:8px">Pays à risque actuels</div>
+              <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#0d9488;margin-bottom:8px">Pays à risque actuels</div>
               <div style="display:flex;flex-wrap:wrap;gap:6px;background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;padding:12px">
                 <sc-for list="{{ merZones }}" as="z" hint-placeholder-count="7">
                   <div style="background:#0d9488;color:#fff;border-radius:20px;padding:4px 11px;font-size:12px;font-weight:500">{{ z }}</div>
@@ -534,13 +551,17 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
             <div style="background:#fff;border:1px solid #eceff3;border-radius:18px;padding:18px;box-shadow:0 1px 3px rgba(16,42,77,.05)">
               <div style="font-size:17px;font-weight:700;color:#0f2d52;margin-bottom:4px">Exposition à risque dans les 14 jours&nbsp;?</div>
               <div style="font-size:12.5px;color:#64748b;margin-bottom:14px;line-height:1.5">{{ meExpoLead }}</div>
+              <div style="font-size:12px;color:#64748b;margin:2px 0 7px;line-height:1.45">Facultatif : pays de séjour concernés, s'ils sont connus — ils apparaîtront dans la fiche résumé.</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">
+                <sc-for list="{{ meCountryChips }}" as="c" hint-placeholder-count="0"><div onClick="{{ c.onClick }}" style="{{ c.st }}">{{ c.l }}</div></sc-for>
+              </div>
               <div style="display:flex;flex-direction:column;gap:9px">
                 <sc-if value="{{ meSevere }}">
-                  <div onClick="{{ meExpoVoyage }}" style="border:1.5px solid #dfe5ec;border-left:4px solid #0d9488;border-radius:13px;padding:10px 12px 10px 10px;cursor:pointer;background:#fff;font-size:13.5px;font-weight:600;color:#1a2230;display:flex;align-items:center;gap:12px"><div style="{{ P.s_plane_departure }}"></div><div style="flex:1;min-width:0">Voyage ou séjour en pays à risque<div style="font-size:11.5px;font-weight:400;color:#7a8a9a;margin-top:2px">dans les 14 jours précédant les symptômes</div></div></div>
+                  <div onClick="{{ meExpoVoyage }}" style="border:1.5px solid #dfe5ec;border-left:4px solid #0d9488;border-radius:13px;padding:10px 12px 10px 10px;cursor:pointer;background:#fff;font-size:13.5px;font-weight:600;color:#1a2230;display:flex;align-items:center;gap:12px"><div style="{{ P.s_plane_departure }}"></div><div style="flex:1;min-width:0">Voyage ou séjour en pays à risque<div style="font-size:12px;font-weight:400;color:#5b6b7e;margin-top:2px">dans les 14 jours précédant les symptômes</div></div></div>
                 </sc-if>
-                <div onClick="{{ meExpoContact }}" style="border:1.5px solid #dfe5ec;border-left:4px solid #0d9488;border-radius:13px;padding:10px 12px 10px 10px;cursor:pointer;background:#fff;font-size:13.5px;font-weight:600;color:#1a2230;display:flex;align-items:center;gap:12px"><div style="{{ P.s_users }}"></div><div style="flex:1;min-width:0">Contact avec un cas possible / confirmé symptomatique<div style="font-size:11.5px;font-weight:400;color:#7a8a9a;margin-top:2px">famille, soignants…</div></div></div>
+                <div onClick="{{ meExpoContact }}" style="border:1.5px solid #dfe5ec;border-left:4px solid #0d9488;border-radius:13px;padding:10px 12px 10px 10px;cursor:pointer;background:#fff;font-size:13.5px;font-weight:600;color:#1a2230;display:flex;align-items:center;gap:12px"><div style="{{ P.s_users }}"></div><div style="flex:1;min-width:0">Contact avec un cas possible / confirmé symptomatique<div style="font-size:12px;font-weight:400;color:#5b6b7e;margin-top:2px">famille, soignants…</div></div></div>
                 <div onClick="{{ meExpoSoins }}" style="border:1.5px solid #dfe5ec;border-left:4px solid #0d9488;border-radius:13px;padding:10px 12px 10px 10px;cursor:pointer;background:#fff;font-size:13.5px;font-weight:600;color:#1a2230;display:flex;align-items:center;gap:12px"><div style="{{ P.s_building_hospital }}"></div><div style="flex:1;min-width:0">Activité pro / hospitalisation en ES en pays à risque</div></div>
-                <div onClick="{{ meExpoDromadaire }}" style="border:1.5px solid #dfe5ec;border-left:4px solid #0d9488;border-radius:13px;padding:10px 12px 10px 10px;cursor:pointer;background:#fff;font-size:13.5px;font-weight:600;color:#1a2230;display:flex;align-items:center;gap:12px"><div style="{{ P.s_paw }}"></div><div style="flex:1;min-width:0">Contact proche avec un dromadaire ou produit dérivé<div style="font-size:11.5px;font-weight:400;color:#7a8a9a;margin-top:2px">lait non pasteurisé, viande crue, urine</div></div></div>
+                <div onClick="{{ meExpoDromadaire }}" style="border:1.5px solid #dfe5ec;border-left:4px solid #0d9488;border-radius:13px;padding:10px 12px 10px 10px;cursor:pointer;background:#fff;font-size:13.5px;font-weight:600;color:#1a2230;display:flex;align-items:center;gap:12px"><div style="{{ P.s_paw }}"></div><div style="flex:1;min-width:0">Contact proche avec un dromadaire ou produit dérivé<div style="font-size:12px;font-weight:400;color:#5b6b7e;margin-top:2px">lait non pasteurisé, viande crue, urine</div></div></div>
                 <div onClick="{{ meExpoNone }}" style="border:1.5px solid #dfe5ec;border-radius:13px;padding:10px 12px 10px 10px;cursor:pointer;background:#f7f9fb;font-size:13.5px;font-weight:600;color:#64748b;display:flex;align-items:center;gap:12px"><div style="{{ P.n_ban }}"></div><div style="flex:1;min-width:0">Aucune exposition à risque</div></div>
               </div>
             </div>
@@ -552,7 +573,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
           <div style="padding:16px 14px 26px">
             <div style="background:#fef2f2;border:1.5px solid #dc2626;border-radius:16px;padding:18px 16px;text-align:center"><div style="{{ P.h_red }}"></div><div style="font-size:12px;font-weight:700;color:#b91c1c;letter-spacing:.2px">MERS-CoV</div><div style="font-size:25px;font-weight:800;color:#991b1b;margin-top:2px;line-height:1.15">Cas possible</div><div style="font-size:13px;color:#475569;margin-top:7px;line-height:1.5">Critères clinique + exposition à risque (14 j) réunis selon la définition SpF.</div></div>
 
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#94a3b5;margin:18px 0 9px">Conduite à tenir immédiate</div>
+            <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#5b6b7e;margin:18px 0 9px">Conduite à tenir immédiate</div>
             <div style="display:flex;flex-direction:column;gap:7px">
               <div style="display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #eceff3;border-radius:12px;padding:8px 10px 8px 8px;font-size:13px;color:#1a2230;line-height:1.45"><div style="{{ P.r_door }}"></div><div style="flex:1;min-width:0">Isolement <b>air + contact</b> sans délai (chambre seule, idéalement pression négative)</div></div>
               <div style="display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #eceff3;border-radius:12px;padding:8px 10px 8px 8px;font-size:13px;color:#1a2230;line-height:1.45"><div style="{{ P.a_face_mask }}"></div><div style="flex:1;min-width:0">Masque chirurgical porté par le patient</div></div>
@@ -561,7 +582,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
               <div style="display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #eceff3;border-radius:12px;padding:8px 10px 8px 8px;font-size:13px;color:#1a2230;line-height:1.45"><div style="{{ P.r_test_pipe }}"></div><div style="flex:1;min-width:0">Prélèvements respiratoires (voies <b>basses ++</b>) après validation</div></div>
             </div>
 
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#94a3b5;margin:18px 0 9px">Orientation — où se trouve le patient&nbsp;?</div>
+            <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#5b6b7e;margin:18px 0 9px">Orientation — où se trouve le patient&nbsp;?</div>
             <div style="display:flex;gap:4px;background:#eef2f7;border-radius:12px;padding:4px;margin-bottom:8px">
               <div onClick="{{ setLieuDom }}" style="{{ orTabDom }}">Domicile · ville</div>
               <div onClick="{{ setLieuEs }}" style="{{ orTabEs }}">ES non ESR</div>
@@ -572,10 +593,10 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
                 <div style="display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #eceff3;border-radius:12px;padding:8px 10px 8px 8px;font-size:13px;color:#1a2230;line-height:1.45"><div style="{{ x.pic }}"></div><div style="flex:1;min-width:0"><sc-for list="{{ x.segs }}" as="g" hint-placeholder-count="0"><span style="{{ g.st }}">{{ g.t }}</span></sc-for></div><sc-if value="{{ x.hasTel }}"><a href="{{ x.href }}" style="flex-shrink:0;text-decoration:none;display:inline-flex;align-items:center;gap:5px;background:#0057a8;color:#fff;font-size:12.5px;font-weight:600;border-radius:10px;padding:9px 11px"><span style="{{ P.iw_phone }};width:15px;height:15px;vertical-align:-2px"></span>Appeler</a></sc-if></div>
               </sc-for>
             </div>
-            <div style="font-size:10.5px;color:#9aa7b6;margin-top:7px;line-height:1.5">D’après la procédure générique COREB (orienter, transporter, confirmer), les fiches COREB et les protocoles SMIT-REB-001 et 011. ★ = organisation locale CHU Réunion.</div>
+            <div style="font-size:12px;color:#5b6b7e;margin-top:7px;line-height:1.5">D’après la procédure générique COREB (orienter, transporter, confirmer), les fiches COREB et les protocoles SMIT-REB-001 et 011. ★ = organisation locale CHU Réunion.</div>
 
             <div style="background:#0f2d52;border-radius:16px;padding:16px;margin-top:16px">
-              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#7fb0e8;margin-bottom:11px">EPI — précautions « air » + « contact »</div>
+              <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#7fb0e8;margin-bottom:11px">EPI — précautions « air » + « contact »</div>
               <div style="display:flex;flex-wrap:wrap;gap:6px">
                 <sc-for list="{{ merEpi }}" as="e" hint-placeholder-count="5">
                   <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:6px 12px;font-size:12px;color:#e6eef8">{{ e }}</div>
@@ -611,7 +632,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
               <div style="font-size:13px;color:#64748b;margin-top:7px;line-height:1.55">Orientation d'un cas suspect d'orthopoxvirose (éruption évocatrice) vers le classement <b>cas possible</b>.</div>
               <div style="background:#f5f3ff;border-left:3px solid #7c3aed;border-radius:10px;padding:12px 13px;margin:14px 0;font-size:12.5px;color:#6d28d9;line-height:1.5"><b>Fenêtre d'exposition&nbsp;:</b> expositions évaluées dans les <b>21 jours</b> précédant le début des signes.</div>
               <div style="background:#fff5f5;border:1px solid #fca5a5;border-left:3px solid #dc2626;border-radius:10px;padding:11px 13px;margin-bottom:13px;font-size:12.5px;color:#b3322a;line-height:1.5"><span style="{{ P.ia_alert_triangle }};width:15px;height:15px;vertical-align:-3px"></span> <b>Madagascar</b> — zone à risque supplémentaire (épidémie clade Ib en cours). Proximité directe avec La Réunion : vigilance renforcée pour tout voyageur.</div>
-              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#7c3aed;margin-bottom:8px">Zones de circulation clade I &amp; régionales</div>
+              <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#7c3aed;margin-bottom:8px">Zones de circulation clade I &amp; régionales</div>
               <div style="display:flex;flex-wrap:wrap;gap:6px;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:12px;padding:12px">
                 <sc-for list="{{ mpZones }}" as="z" hint-placeholder-count="5">
                   <div style="background:#7c3aed;color:#fff;border-radius:20px;padding:4px 11px;font-size:12px;font-weight:500">{{ z }}</div>
@@ -645,9 +666,9 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
               <div style="font-size:17px;font-weight:700;color:#0f2d52;margin-bottom:4px">Lien épidémiologique (21 j)&nbsp;?</div>
               <div style="font-size:12.5px;color:#64748b;margin-bottom:14px;line-height:1.5">Au moins un facteur d'exposition parmi les suivants.</div>
               <div style="display:flex;flex-direction:column;gap:9px">
-                <div onClick="{{ mpEpiContact }}" style="{{ mpSt.contact }}"><div style="{{ mpPic.contact }}"></div><div style="flex:1;min-width:0">Contact avec un cas confirmé / probable<div style="font-size:11.5px;font-weight:400;color:#7a8a9a;margin-top:2px">peau, lésions, gouttelettes, sexuel, linge souillé</div></div><div style="{{ mpCb.contact }}">{{ mpMk.contact }}</div></div>
-                <div onClick="{{ mpEpiVoyage }}" style="{{ mpSt.voyage }}"><div style="{{ mpPic.voyage }}"></div><div style="flex:1;min-width:0">Voyage en zone de circulation clade I<div style="font-size:11.5px;font-weight:400;color:#7a8a9a;margin-top:2px">Afrique centrale / de l'Est dans les 21 j</div></div><div style="{{ mpCb.voyage }}">{{ mpMk.voyage }}</div></div>
-                <div onClick="{{ mpEpiMada }}" style="{{ mpSt.mada }}"><div style="{{ mpPic.mada }}"></div><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:7px"><span>Voyage à Madagascar</span><span style="font-size:9px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#b06a16;background:#fde8c4;border-radius:6px;padding:2px 6px;white-space:nowrap">Ajout local</span></div><div style="font-size:11.5px;font-weight:400;color:#9a7a3a;margin-top:2px">Zone à risque supplémentaire — hors reco SPF, contexte Réunion</div></div><div style="{{ mpCb.mada }}">{{ mpMk.mada }}</div></div>
+                <div onClick="{{ mpEpiContact }}" style="{{ mpSt.contact }}"><div style="{{ mpPic.contact }}"></div><div style="flex:1;min-width:0">Contact avec un cas confirmé / probable<div style="font-size:12px;font-weight:400;color:#5b6b7e;margin-top:2px">peau, lésions, gouttelettes, sexuel, linge souillé</div></div><div style="{{ mpCb.contact }}">{{ mpMk.contact }}</div></div>
+                <div onClick="{{ mpEpiVoyage }}" style="{{ mpSt.voyage }}"><div style="{{ mpPic.voyage }}"></div><div style="flex:1;min-width:0">Voyage en zone de circulation clade I<div style="font-size:12px;font-weight:400;color:#5b6b7e;margin-top:2px">Afrique centrale / de l'Est dans les 21 j</div></div><div style="{{ mpCb.voyage }}">{{ mpMk.voyage }}</div></div>
+                <div onClick="{{ mpEpiMada }}" style="{{ mpSt.mada }}"><div style="{{ mpPic.mada }}"></div><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:7px"><span>Voyage à Madagascar</span><span style="font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#b06a16;background:#fde8c4;border-radius:6px;padding:2px 6px;white-space:nowrap">Ajout local</span></div><div style="font-size:12px;font-weight:400;color:#9a7a3a;margin-top:2px">Zone à risque supplémentaire — hors reco SPF, contexte Réunion</div></div><div style="{{ mpCb.mada }}">{{ mpMk.mada }}</div></div>
                 <div onClick="{{ mpEpiReseau }}" style="{{ mpSt.reseau }}"><div style="{{ mpPic.reseau }}"></div><div style="flex:1;min-width:0">Partenaires multiples / réseau à risque</div><div style="{{ mpCb.reseau }}">{{ mpMk.reseau }}</div></div>
                 <div onClick="{{ mpEpiAnimal }}" style="{{ mpSt.animal }}"><div style="{{ mpPic.animal }}"></div><div style="flex:1;min-width:0">Contact animal (rongeurs / primates importés)</div><div style="{{ mpCb.animal }}">{{ mpMk.animal }}</div></div>
                 <div onClick="{{ mpEpiNone }}" style="border:1.5px solid #dfe5ec;border-radius:13px;padding:10px 12px 10px 10px;cursor:pointer;background:#f7f9fb;font-size:13.5px;font-weight:600;color:#64748b;display:flex;align-items:center;gap:12px"><div style="{{ P.n_ban }}"></div><div style="flex:1;min-width:0">Aucun lien identifié</div></div>
@@ -662,7 +683,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
           <div style="padding:16px 14px 26px">
             <div style="background:#fef2f2;border:1.5px solid #dc2626;border-radius:16px;padding:18px 16px;text-align:center"><div style="{{ P.h_red }}"></div><div style="font-size:12px;font-weight:700;color:#b91c1c;letter-spacing:.2px">Mpox / Variole</div><div style="font-size:25px;font-weight:800;color:#991b1b;margin-top:2px;line-height:1.15">Cas possible</div><div style="font-size:13px;color:#475569;margin-top:7px;line-height:1.5">Éruption évocatrice + lien épidémiologique (21 j) réunis.</div></div>
 
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#94a3b5;margin:18px 0 9px">Conduite à tenir immédiate</div>
+            <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#5b6b7e;margin:18px 0 9px">Conduite à tenir immédiate</div>
             <div style="display:flex;flex-direction:column;gap:7px">
               <div style="display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #eceff3;border-radius:12px;padding:8px 10px 8px 8px;font-size:13px;color:#1a2230;line-height:1.45"><div style="{{ P.r_door }}"></div><div style="flex:1;min-width:0">Isolement <b>contact + gouttelettes</b> (air si formes graves / aérosols / clade I)</div></div>
               <div style="display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #eceff3;border-radius:12px;padding:8px 10px 8px 8px;font-size:13px;color:#1a2230;line-height:1.45"><div style="{{ P.a_bandage }}"></div><div style="flex:1;min-width:0">Couvrir les lésions · masque chirurgical patient</div></div>
@@ -671,7 +692,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
             </div>
 
             <div style="background:#0f2d52;border-radius:16px;padding:16px;margin-top:16px">
-              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#7fb0e8;margin-bottom:11px">EPI — contact + gouttelettes</div>
+              <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#7fb0e8;margin-bottom:11px">EPI — contact + gouttelettes</div>
               <div style="display:flex;flex-wrap:wrap;gap:6px">
                 <sc-for list="{{ mpEpi }}" as="e" hint-placeholder-count="5">
                   <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:6px 12px;font-size:12px;color:#e6eef8">{{ e }}</div>
@@ -679,7 +700,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
               </div>
             </div>
 
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#94a3b5;margin:20px 0 9px">Orientation &amp; circuit patient</div>
+            <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#5b6b7e;margin:20px 0 9px">Orientation &amp; circuit patient</div>
             <div style="display:flex;gap:5px;background:#eef2f7;border-radius:13px;padding:4px;margin-bottom:8px">
               <div onClick="{{ setMpNord }}" style="{{ segNordStyle }}">CHU Nord · Félix-Guyon</div>
               <div onClick="{{ setMpSud }}" style="{{ segSudStyle }}">CHU Sud</div>
@@ -740,7 +761,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
                 <div onClick="{{ gxClinNext }}" style="{{ gxClinBtn }}">{{ gxClinLabel }}</div>
               </div>
             </div>
-            <div style="text-align:center;font-size:10.5px;color:#9aa7b6;margin-top:14px;line-height:1.5">{{ gx.src }} · aide à la décision, ne remplace pas l'avis de l'infectiologue REB</div>
+            <div style="text-align:center;font-size:12px;color:#5b6b7e;margin-top:14px;line-height:1.5">{{ gx.src }} · aide à la décision, ne remplace pas l'avis de l'infectiologue REB</div>
           </div>
         </sc-if>
 
@@ -761,23 +782,22 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
               </div>
             </div>
             <div style="display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #eceff3;border-radius:14px;padding:12px;margin-top:12px;font-size:12px;color:#475569;line-height:1.55"><span style="{{ P.s_world }}"></span><div><b style="color:#0f2d52">Zones à risque</b> — {{ gx.zones }}</div></div>
-            <div style="text-align:center;font-size:10.5px;color:#9aa7b6;margin-top:14px;line-height:1.5">{{ gx.src }} · aide à la décision, ne remplace pas l'avis de l'infectiologue REB</div>
+            <div style="text-align:center;font-size:12px;color:#5b6b7e;margin-top:14px;line-height:1.5">{{ gx.src }} · aide à la décision, ne remplace pas l'avis de l'infectiologue REB</div>
           </div>
         </sc-if>
 
-        <!-- ============ FVR — PROFIL ============ -->
+        <!-- ============ FVR / PESTE — PROFIL ============ -->
         <sc-if value="{{ show.gxProf }}">
           <div style="padding:16px 14px 24px">
             <div style="background:#fff;border:1px solid #eceff3;border-radius:18px;padding:18px;box-shadow:0 1px 3px rgba(16,42,77,.05)">
-              <div style="font-size:16px;font-weight:700;color:#0f2d52;margin-bottom:6px">Profil clinique du patient</div>
-              <div style="font-size:12.5px;color:#64748b;margin-bottom:13px;line-height:1.5">Excréteur = diarrhées, vomissements, hémorragies (points de ponction, hématémèse, méléna, rectorragie, épistaxis, hémoptysie).</div>
+              <div style="font-size:16px;font-weight:700;color:#0f2d52;margin-bottom:6px">{{ gxProfQ }}</div>
+              <div style="font-size:12.5px;color:#64748b;margin-bottom:13px;line-height:1.5">{{ gxProfHelp }}</div>
               <div style="display:flex;flex-direction:column;gap:9px">
-                <div onClick="{{ gxSetNe }}" style="{{ gxNeStyle }}"><div style="{{ P.s_shield_half }}"></div><span style="flex:1"><b>Non excréteur</b></span></div>
-                <div onClick="{{ gxSetEx }}" style="{{ gxExStyle }}"><div style="{{ P.s_droplet }}"></div><span style="flex:1"><b>Excréteur</b></span></div>
+                <sc-for list="{{ gxProfOpts }}" as="o" hint-placeholder-count="0"><div onClick="{{ o.onClick }}" style="{{ o.st }}"><div style="{{ o.pic }}"></div><span style="flex:1;min-width:0"><b>{{ o.l }}</b><sc-if value="{{ o.hasSub }}"><br><span style="font-size:12px;color:#64748b">{{ o.sub }}</span></sc-if></span></div></sc-for>
               </div>
               <div style="display:flex;margin-top:16px"><div onClick="{{ gxProfNext }}" style="{{ gxProfBtn }}">Voir les recommandations →</div></div>
             </div>
-            <div style="text-align:center;font-size:10.5px;color:#9aa7b6;margin-top:14px;line-height:1.5">{{ gx.src }} · aide à la décision, ne remplace pas l'avis de l'infectiologue REB</div>
+            <div style="text-align:center;font-size:12px;color:#5b6b7e;margin-top:14px;line-height:1.5">{{ gx.src }} · aide à la décision, ne remplace pas l'avis de l'infectiologue REB</div>
           </div>
         </sc-if>
 
@@ -791,14 +811,14 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
               <div style="{{ gxChipStyle }}">{{ gxChip }}</div>
               <div style="font-size:13px;color:#475569;margin-top:7px;line-height:1.5">{{ gxSub }}</div>
             </div>
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#94a3b5;margin:18px 0 9px">Actions immédiates</div>
+            <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#5b6b7e;margin:18px 0 9px">Actions immédiates</div>
             <div style="display:flex;flex-direction:column;gap:7px">
               <sc-for list="{{ gxActions }}" as="x" hint-placeholder-count="0">
                 <div style="display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #eceff3;border-radius:12px;padding:8px 10px 8px 8px;font-size:13px;color:#1a2230;line-height:1.45"><div style="{{ x.pic }}"></div><div style="flex:1;min-width:0"><sc-for list="{{ x.segs }}" as="g" hint-placeholder-count="0"><span style="{{ g.st }}">{{ g.t }}</span></sc-for></div><sc-if value="{{ x.hasTel }}"><a href="{{ x.href }}" style="flex-shrink:0;text-decoration:none;display:inline-flex;align-items:center;gap:5px;background:#0057a8;color:#fff;font-size:12.5px;font-weight:600;border-radius:10px;padding:9px 11px"><span style="{{ P.iw_phone }};width:15px;height:15px;vertical-align:-2px"></span>Appeler</a></sc-if></div>
               </sc-for>
             </div>
             <sc-if value="{{ gxOrient }}">
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#94a3b5;margin:18px 0 9px">Orientation — où se trouve le patient&nbsp;?</div>
+            <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#5b6b7e;margin:18px 0 9px">Orientation — où se trouve le patient&nbsp;?</div>
             <div style="display:flex;gap:4px;background:#eef2f7;border-radius:12px;padding:4px;margin-bottom:8px">
               <div onClick="{{ setLieuDom }}" style="{{ orTabDom }}">Domicile · ville</div>
               <div onClick="{{ setLieuEs }}" style="{{ orTabEs }}">ES non ESR</div>
@@ -809,16 +829,16 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
                 <div style="display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #eceff3;border-radius:12px;padding:8px 10px 8px 8px;font-size:13px;color:#1a2230;line-height:1.45"><div style="{{ x.pic }}"></div><div style="flex:1;min-width:0"><sc-for list="{{ x.segs }}" as="g" hint-placeholder-count="0"><span style="{{ g.st }}">{{ g.t }}</span></sc-for></div><sc-if value="{{ x.hasTel }}"><a href="{{ x.href }}" style="flex-shrink:0;text-decoration:none;display:inline-flex;align-items:center;gap:5px;background:#0057a8;color:#fff;font-size:12.5px;font-weight:600;border-radius:10px;padding:9px 11px"><span style="{{ P.iw_phone }};width:15px;height:15px;vertical-align:-2px"></span>Appeler</a></sc-if></div>
               </sc-for>
             </div>
-            <div style="font-size:10.5px;color:#9aa7b6;margin-top:7px;line-height:1.5">D’après la procédure générique COREB (orienter, transporter, confirmer), les fiches COREB et les protocoles SMIT-REB-001 et 011. ★ = organisation locale CHU Réunion.</div>
+            <div style="font-size:12px;color:#5b6b7e;margin-top:7px;line-height:1.5">D’après la procédure générique COREB (orienter, transporter, confirmer), les fiches COREB et les protocoles SMIT-REB-001 et 011. ★ = organisation locale CHU Réunion.</div>
             </sc-if>
             <div style="background:#0f2d52;border-radius:16px;padding:16px;margin-top:16px">
-              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#7fb0e8;margin-bottom:11px">{{ gxEpiTitle }}</div>
+              <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#7fb0e8;margin-bottom:11px">{{ gxEpiTitle }}</div>
               <div style="display:flex;flex-wrap:wrap;gap:6px">
                 <sc-for list="{{ gxEpi }}" as="e" hint-placeholder-count="0">
                   <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:6px 12px;font-size:12px;color:#e6eef8">{{ e }}</div>
                 </sc-for>
               </div>
-              <div style="font-size:11px;color:rgba(180,210,250,.75);margin-top:11px;line-height:1.5">{{ gxEpiNote }}</div>
+              <div style="font-size:12px;color:rgba(180,210,250,.75);margin-top:11px;line-height:1.5">{{ gxEpiNote }}</div>
             </div>
             <div style="background:#fff;border:1px solid #eceff3;border-radius:14px;padding:14px;margin-top:16px;font-size:12.5px;color:#475569;line-height:1.6"><b style="color:#1a2230">Prise en charge</b> — {{ gxTtt }}</div>
             <div style="display:flex;gap:9px;margin-top:14px">
@@ -826,7 +846,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
               <div onClick="{{ goContacts }}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:7px;background:#fff;border:1.5px solid #dfe5ec;border-radius:14px;padding:14px;font-size:13.5px;font-weight:600;color:#0057a8;cursor:pointer"><span style="{{ P.ib_phone }}"></span>Contacts</div>
             </div>
             <div onClick="{{ restart }}" style="text-align:center;padding:14px;margin-top:9px;border:1.5px solid #dfe5ec;border-radius:14px;font-size:14px;font-weight:600;color:#475569;cursor:pointer"><span style="{{ P.ig_refresh }}"></span> Nouvelle évaluation</div>
-            <div style="text-align:center;font-size:10.5px;color:#9aa7b6;margin-top:14px;line-height:1.5">{{ gx.src }} · aide à la décision, ne remplace pas l'avis de l'infectiologue REB</div>
+            <div style="text-align:center;font-size:12px;color:#5b6b7e;margin-top:14px;line-height:1.5">{{ gx.src }} · aide à la décision, ne remplace pas l'avis de l'infectiologue REB</div>
           </div>
         </sc-if>
 
@@ -844,7 +864,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
               <div style="display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #eceff3;border-radius:12px;padding:8px 10px 8px 8px;font-size:13px;color:#1a2230;line-height:1.45"><div style="{{ P.s_info_circle }}"></div><div style="flex:1;min-width:0">Réévaluer si évolution ou nouvelle exposition. En cas de doute, appeler l'astreinte REB.</div><a href="tel:0692267651" style="flex-shrink:0;text-decoration:none;display:inline-flex;align-items:center;gap:5px;background:#0057a8;color:#fff;font-size:12.5px;font-weight:600;border-radius:10px;padding:9px 11px"><span style="{{ P.iw_phone }};width:15px;height:15px;vertical-align:-2px"></span>Appeler</a></div>
             </div>
             <div onClick="{{ restart }}" style="text-align:center;padding:14px;margin-top:9px;border:1.5px solid #dfe5ec;border-radius:14px;font-size:14px;font-weight:600;color:#475569;cursor:pointer"><span style="{{ P.ig_refresh }}"></span> Nouvelle évaluation</div>
-            <div style="text-align:center;font-size:10.5px;color:#9aa7b6;margin-top:14px;line-height:1.5">{{ gx.src }} · aide à la décision, ne remplace pas l'avis de l'infectiologue REB</div>
+            <div style="text-align:center;font-size:12px;color:#5b6b7e;margin-top:14px;line-height:1.5">{{ gx.src }} · aide à la décision, ne remplace pas l'avis de l'infectiologue REB</div>
           </div>
         </sc-if>
 
@@ -865,25 +885,60 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
           </div>
         </sc-if>
 
+
+        <!-- ============ FIÈVRE AU RETOUR : PAYS → AGENTS ============ -->
+        <sc-if value="{{ show.pays }}">
+          <div style="padding:16px 14px 26px">
+            <div style="background:#fff;border:1px solid #eceff3;border-radius:18px;padding:16px;box-shadow:0 1px 3px rgba(16,42,77,.05)">
+              <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px">
+                <label style="font-size:12.5px;color:#475569">Pays de séjour
+                  <select onChange="{{ setPays }}" value="{{ paysVal }}" style="width:100%;margin-top:5px;padding:11px 10px;border:1.5px solid #dfe5ec;border-radius:11px;font-size:14px;font-family:inherit;color:#0f2d52;background:#fbfcfd">
+                    <sc-for list="{{ paysOpts }}" as="o" hint-placeholder-count="0"><option value="{{ o.v }}">{{ o.l }}</option></sc-for>
+                  </select>
+                </label>
+                <label style="font-size:12.5px;color:#475569">Retour depuis (jours)
+                  <input type="number" inputmode="numeric" min="0" max="90" value="{{ paysJ }}" onChange="{{ setPaysJ }}" placeholder="ex. 7" style="width:100%;margin-top:5px;padding:11px 10px;border:1.5px solid #dfe5ec;border-radius:11px;font-size:14px;font-family:inherit;color:#0f2d52;background:#fbfcfd" />
+                </label>
+              </div>
+              <div style="font-size:12.5px;color:#b91c1c;margin-top:6px">{{ paysErr }}</div>
+              <sc-if value="{{ paysEmpty }}"><div style="font-size:13px;color:#64748b;line-height:1.5;margin-top:4px">Choisissez le pays de séjour : l’application propose les agents REB à évaluer et ouvre le parcours correspondant.</div></sc-if>
+              <sc-if value="{{ paysHas }}">
+                <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
+                  <sc-for list="{{ paysItems }}" as="x" hint-placeholder-count="0">
+                    <div onClick="{{ x.onClick }}" style="display:flex;align-items:center;gap:10px;border:1px solid #eceff3;border-radius:12px;padding:11px 12px;cursor:pointer;background:#fff">
+                      <div style="flex:1;min-width:0"><div style="font-size:14.5px;font-weight:700;color:#0f2d52">{{ x.n }}</div><div style="font-size:12px;color:#64748b;margin-top:2px">{{ x.d }}</div></div>
+                      <span style="{{ x.bst }}">{{ x.badge }}</span><span style="font-size:20px;color:#94a3b5">›</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ paysNone }}"><div style="margin-top:6px;padding:11px 12px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;font-size:13px;line-height:1.5">Aucun pathogène REB circulant actuellement dans cette zone. Rechercher les autres causes de fièvre.</div></sc-if>
+              <sc-if value="{{ paysOther }}"><div style="margin-top:6px;padding:11px 12px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;font-size:13px;line-height:1.5">Pays non répertorié : en cas de doute sur un risque REB, appeler l’astreinte REB.</div></sc-if>
+            </div>
+            <div style="display:flex;align-items:center;gap:9px;margin-top:12px;padding:11px 12px;border-radius:12px;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;font-size:13px;line-height:1.45"><span style="{{ P.ia_alert_triangle }}"></span><span><b>Paludisme à rechercher en parallèle</b> (test rapide + frottis) : une co-infection est possible — un paludisme positif n’écarte pas un agent REB, et l’isolement d’un patient suspect n’attend pas ce résultat.</span></div>
+            <div style="text-align:center;font-size:12px;color:#5b6b7e;margin-top:12px;line-height:1.5">Table d’orientation construite à partir des zones de l’application · aide à la décision, ne remplace pas l’avis de l’infectiologue REB</div>
+          </div>
+        </sc-if>
+
         <!-- ============ FICHE RÉSUMÉ ============ -->
         <sc-if value="{{ show.fiche }}">
           <div style="padding:16px 14px 26px">
             <div id="fiche-print" style="background:#fff;border:1px solid #eceff3;border-radius:18px;padding:20px;box-shadow:0 1px 3px rgba(16,42,77,.05)">
               <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid #eceff3;padding-bottom:13px">
                 <div>
-                  <img src="assets/logo_horizontal.png" alt="REB RUN" style="display:block;height:36px;width:auto;margin-bottom:8px" /><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#94a3b5">Fiche de triage REB</div>
+                  <img src="assets/logo_horizontal.png" alt="REB RUN" style="display:block;height:36px;width:auto;margin-bottom:8px" /><div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#5b6b7e">Fiche de triage REB</div>
                   <div style="font-size:18px;font-weight:700;color:#0f2d52;margin-top:3px">{{ fiche.agentName }}</div>
-                  <div style="font-size:11.5px;color:#8a99ab;margin-top:2px">{{ etab }} · SMIT — Unité REB</div>
+                  <div style="font-size:12px;color:#5b6b7e;margin-top:2px">{{ etab }} · SMIT — Unité REB</div>
                 </div>
                 <div style="{{ fiche.badgeStyle }}">{{ fiche.badge }}</div>
               </div>
 
               <div style="display:flex;gap:18px;margin-top:13px">
-                <div><div style="font-size:10px;text-transform:uppercase;letter-spacing:.4px;color:#94a3b5;font-weight:700">Date / heure</div><div style="font-size:13px;color:#1a2230;font-weight:600;margin-top:2px">{{ fiche.date }}</div></div>
-                <div><div style="font-size:10px;text-transform:uppercase;letter-spacing:.4px;color:#94a3b5;font-weight:700">Famille</div><div style="font-size:13px;color:#1a2230;font-weight:600;margin-top:2px">{{ fiche.family }}</div></div>
+                <div><div style="font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;color:#5b6b7e;font-weight:700">Date / heure</div><div style="font-size:13px;color:#1a2230;font-weight:600;margin-top:2px">{{ fiche.date }}</div></div>
+                <div><div style="font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;color:#5b6b7e;font-weight:700">Famille</div><div style="font-size:13px;color:#1a2230;font-weight:600;margin-top:2px">{{ fiche.family }}</div></div>
               </div>
 
-              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#0f2d52;margin:16px 0 8px">Critères retenus</div>
+              <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#0f2d52;margin:16px 0 8px">Critères retenus</div>
               <sc-if value="{{ fiche.hasCriteria }}" hint-placeholder-val="{{ true }}">
                 <div style="display:flex;flex-direction:column;gap:6px">
                   <sc-for list="{{ fiche.criteria }}" as="c" hint-placeholder-count="3">
@@ -895,14 +950,14 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
                 <div style="font-size:12.5px;color:#8a99ab;font-style:italic">Aucun critère spécifique retenu.</div>
               </sc-if>
 
-              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#0f2d52;margin:16px 0 8px">Conduite à tenir</div>
+              <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#0f2d52;margin:16px 0 8px">Conduite à tenir</div>
               <div style="display:flex;flex-direction:column;gap:6px">
                 <sc-for list="{{ fiche.actions }}" as="a" hint-placeholder-count="3">
                   <div style="display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:#283443;line-height:1.45"><span style="color:#c0392b;font-weight:700;flex-shrink:0">•</span><span>{{ a }}</span></div>
                 </sc-for>
               </div>
 
-              <div style="border-top:1px solid #eceff3;margin-top:16px;padding-top:11px;font-size:10.5px;color:#9aa7b6;line-height:1.55">Astreinte REB CHU Nord&nbsp;: 06 92 26 76 51 · ARS OI&nbsp;: 02 62 93 94 13 · SAMU&nbsp;: 15<br>Aide à la décision — ne se substitue pas à l'avis de l'infectiologue référent.</div>
+              <div style="border-top:1px solid #eceff3;margin-top:16px;padding-top:11px;font-size:12px;color:#5b6b7e;line-height:1.55">Astreinte REB CHU Nord&nbsp;: 06 92 26 76 51 · ARS OI&nbsp;: 02 62 93 94 13 · SAMU&nbsp;: 15<br>Aide à la décision — ne se substitue pas à l'avis de l'infectiologue référent.</div>
             </div>
 
             <div class="noprint" style="display:flex;gap:9px;margin-top:14px">
@@ -923,7 +978,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
             <div style="font-size:12px;color:#64748b;line-height:1.5;margin:10px 2px 0">Lire ou montrer la <b style="color:#0f2d52">ligne en gras</b> au patient — la ligne grise est la question en français.</div>
             <div style="font-size:12px;color:#1d4ed8;line-height:1.5;margin:4px 2px 0">{{ ipHint }}</div>
             <sc-for list="{{ ipSections }}" as="sec" hint-placeholder-count="0">
-              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#94a3b5;margin:16px 2px 8px">{{ sec.t }}</div>
+              <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#5b6b7e;margin:16px 2px 8px">{{ sec.t }}</div>
               <div style="display:flex;flex-direction:column;gap:8px">
                 <sc-for list="{{ sec.items }}" as="q" hint-placeholder-count="0">
                   <div style="background:#fff;border:1px solid #eceff3;border-radius:14px;padding:13px 14px;box-shadow:0 1px 2px rgba(16,42,77,.04)">
@@ -951,7 +1006,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
               </div>
             </details>
             <div style="background:#0f2d52;border-radius:16px;padding:15px;margin-top:14px">
-              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#7fb0e8">Réponses recueillies · {{ ipCount }}</div>
+              <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#7fb0e8">Réponses recueillies · {{ ipCount }}</div>
               <sc-if value="{{ ipHasAns }}">
                 <div style="display:flex;flex-direction:column;gap:5px;margin-top:10px">
                   <sc-for list="{{ ipAnsList }}" as="r" hint-placeholder-count="0"><div style="display:flex;gap:10px;font-size:12.5px;color:#e6eef8;line-height:1.4"><span style="flex:1;min-width:0">{{ r.q }}</span><b style="flex-shrink:0;color:#fff">{{ r.a }}</b></div></sc-for>
@@ -984,10 +1039,10 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
               <div style="font-size:12px;color:#64748b;margin-top:5px;line-height:1.5">{{ spfSub }}</div>
               <div style="display:flex;align-items:center;gap:9px;margin-top:11px">
                 <div style="flex:1;height:6px;border-radius:4px;background:#eef2f6;overflow:hidden"><div style="height:100%;border-radius:4px;background:#0057a8;width:{{ spfPct }}"></div></div>
-                <span style="font-size:11.5px;font-weight:600;color:#0057a8">{{ spfCountLabel }}</span>
+                <span style="font-size:12px;font-weight:600;color:#0057a8">{{ spfCountLabel }}</span>
               </div>
             </div>
-            <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:11.5px;color:#92702a;line-height:1.45"><b>Confidentialité&nbsp;:</b> rien n'est enregistré sur l'appareil — données effacées à la fermeture ou via « Nouveau patient ».</div>
+            <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:12px;color:#92702a;line-height:1.45"><b>Confidentialité&nbsp;:</b> rien n'est enregistré sur l'appareil — données effacées à la fermeture ou via « Nouveau patient ».</div>
             <sc-if value="{{ spfIsEb }}">
             <details style="margin-top:10px;background:#fff;border:1px solid #eceff3;border-radius:14px;padding:12px 14px">
               <summary style="font-size:13px;font-weight:600;color:#0057a8;cursor:pointer">Information à délivrer au patient (RGPD)</summary>
@@ -999,13 +1054,13 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
                 <div onClick="{{ sec.toggle }}" style="display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer">
                   <span style="{{ sec.pic }}"></span>
                   <span style="flex:1;min-width:0;font-size:14px;font-weight:700;color:#0f2d52;line-height:1.25">{{ sec.t }}</span>
-                  <span style="font-size:11.5px;color:#8a99ab;flex-shrink:0">{{ sec.count }}</span>
+                  <span style="font-size:12px;color:#5b6b7e;flex-shrink:0">{{ sec.count }}</span>
                   <span style="font-size:12px;color:#94a3b5;width:12px;text-align:center;flex-shrink:0">{{ sec.chev }}</span>
                 </div>
                 <sc-if value="{{ sec.open }}">
                   <div style="padding:0 14px 6px">
                     <sc-if value="{{ sec.hasNote }}">
-                      <div style="font-size:11.5px;color:#92702a;background:#fffbeb;border-radius:9px;padding:8px 10px;margin-bottom:8px;line-height:1.45">{{ sec.note }}</div>
+                      <div style="font-size:12px;color:#92702a;background:#fffbeb;border-radius:9px;padding:8px 10px;margin-bottom:8px;line-height:1.45">{{ sec.note }}</div>
                     </sc-if>
                     <sc-for list="{{ sec.items }}" as="it" hint-placeholder-count="0">
                       <div style="padding:10px 0;border-top:1px solid #f1f4f8">
@@ -1036,7 +1091,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
             <div onClick="{{ spfCopy }}" style="display:flex;align-items:center;justify-content:center;gap:7px;margin-top:14px;background:#0057a8;border-radius:14px;padding:14px;font-size:14px;font-weight:600;color:#fff;cursor:pointer;box-shadow:0 2px 8px rgba(0,87,168,.25)">{{ spfCopyLabel }}</div>
             <details style="margin-top:9px;background:#fff;border:1px solid #eceff3;border-radius:14px;padding:12px 14px">
               <summary style="font-size:13px;font-weight:600;color:#0057a8;cursor:pointer">Aperçu du résumé</summary>
-              <pre style="white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:11.5px;color:#334155;line-height:1.5;margin:9px 0 0">{{ spfText }}</pre>
+              <pre style="white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:12px;color:#334155;line-height:1.5;margin:9px 0 0">{{ spfText }}</pre>
             </details>
             <div style="display:flex;gap:9px;margin-top:9px">
               <sc-if value="{{ spfIsEb }}"><div onClick="{{ openInterp }}" style="flex:1;text-align:center;padding:13px;border:1.5px solid #dfe5ec;background:#fff;border-radius:14px;font-size:13px;font-weight:600;color:#0057a8;cursor:pointer">EN · LN Questions</div></sc-if>
@@ -1054,7 +1109,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
               <sc-for list="{{ contactsList }}" as="c" hint-placeholder-count="4">
                 <a href="{{ c.href }}" style="text-decoration:none;background:#fff;border:1px solid #eceff3;border-radius:16px;padding:15px 16px;display:flex;align-items:center;gap:13px;box-shadow:0 1px 3px rgba(16,42,77,.05)">
                   <div style="width:44px;height:44px;border-radius:13px;background:#eaf2fb;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#0057a8;font-size:19px"><span style="{{ P.ib_phone }};width:22px;height:22px"></span></div>
-                  <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600;color:#0f2d52;line-height:1.25">{{ c.name }}</div><div style="font-size:11.5px;color:#8a99ab;margin-top:2px">{{ c.sub }}</div></div>
+                  <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600;color:#0f2d52;line-height:1.25">{{ c.name }}</div><div style="font-size:12px;color:#5b6b7e;margin-top:2px">{{ c.sub }}</div></div>
                   <div style="font-size:15px;font-weight:700;color:#0057a8;white-space:nowrap">{{ c.disp }}</div>
                 </a>
               </sc-for>
@@ -1077,8 +1132,8 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
               <div style="{{ zoneStatusStyle }}">{{ zoneStatus }}</div>
               <details style="margin-top:11px">
                 <summary style="font-size:12px;font-weight:600;color:#0057a8;cursor:pointer;list-style:none">Format du fichier JSON attendu ›</summary>
-                <div style="margin-top:8px;font-size:11px;color:#64748b;line-height:1.5">Le fichier peut contenir une ou plusieurs des clés <b>fhv</b> (par agent), <b>mers</b>, <b>mpox</b>. Toute clé absente conserve la valeur intégrée.</div>
-                <pre style="margin:8px 0 0;background:#0f2d52;color:#cfe2fb;border-radius:10px;padding:11px 12px;font-size:10.5px;line-height:1.5;overflow-x:auto;white-space:pre;font-family:ui-monospace,Menlo,Consolas,monospace">{
+                <div style="margin-top:8px;font-size:12px;color:#64748b;line-height:1.5">Le fichier peut contenir une ou plusieurs des clés <b>fhv</b> (par agent), <b>mers</b>, <b>mpox</b>. Toute clé absente conserve la valeur intégrée.</div>
+                <pre style="margin:8px 0 0;background:#0f2d52;color:#cfe2fb;border-radius:10px;padding:11px 12px;font-size:12px;line-height:1.5;overflow-x:auto;white-space:pre;font-family:ui-monospace,Menlo,Consolas,monospace">{
   "fhv": {
     "eb":      [{ "tag":"RDC", "name":"Ituri", "cap":"Bunia", "risk":"high" }],
     "marburg": [{ "tag":"…",   "name":"…",     "cap":"…",     "risk":"medium" }],
@@ -1088,23 +1143,23 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   "mers": ["Arabie Saoudite", "Qatar", "…"],
   "mpox": ["RDC", "Madagascar", "…"]
 }</pre>
-                <div style="margin-top:7px;font-size:11px;color:#8a99ab;line-height:1.5"><b>risk</b> : « high » (rouge) ou « medium » (orange). FHV = liste d'objets ; MERS / Mpox = simple liste de pays.</div>
+                <div style="margin-top:7px;font-size:12px;color:#5b6b7e;line-height:1.5"><b>risk</b> : « high » (rouge) ou « medium » (orange). FHV = liste d'objets ; MERS / Mpox = simple liste de pays.</div>
               </details>
             </div>
 
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#c0392b;margin-bottom:9px">Zones FHV / REB</div>
+            <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#c0392b;margin-bottom:9px">Zones FHV / REB</div>
             <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:18px">
               <sc-for list="{{ allFhvZones }}" as="g" hint-placeholder-count="4">
                 <div>
-                  <div style="font-size:12.5px;font-weight:700;color:#0f2d52;margin-bottom:7px;display:flex;align-items:center;gap:7px"><span style="{{ g.dot }}"></span>{{ g.short }} <span style="font-weight:400;color:#8a99ab;font-size:11px">· {{ g.windowTxt }} j</span></div>
+                  <div style="font-size:12.5px;font-weight:700;color:#0f2d52;margin-bottom:7px;display:flex;align-items:center;gap:7px"><span style="{{ g.dot }}"></span>{{ g.short }} <span style="font-weight:400;color:#5b6b7e;font-size:12px">· {{ g.windowTxt }} j</span></div>
                   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
                     <sc-for list="{{ g.zones }}" as="z" hint-placeholder-count="2">
-                      <div style="{{ z.box }}"><div style="{{ z.tagStyle }}">{{ z.tag }}</div><div style="font-size:13.5px;font-weight:600;color:#1a2230;margin-top:2px">{{ z.name }}</div><div style="font-size:11px;color:#7a8a9a;margin-top:1px">{{ z.cap }}</div></div>
+                      <div style="{{ z.box }}"><div style="{{ z.tagStyle }}">{{ z.tag }}</div><div style="font-size:13.5px;font-weight:600;color:#1a2230;margin-top:2px">{{ z.name }}</div><div style="font-size:12px;color:#5b6b7e;margin-top:1px">{{ z.cap }}</div></div>
                     </sc-for>
                   </div>
                   <sc-if value="{{ g.isEbola }}">
                     <a href="https://www.coreb.infectiologie.com/UserFiles/File/procedures/2025118-fiche-coreb-fhv-ebola.pdf" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:9px;text-decoration:none;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:11px;padding:11px 13px;margin-top:9px">
-                      <span style="flex-shrink:0;width:40px;text-align:center;font-size:9px;font-weight:700;color:#fff;background:#16a34a;border-radius:7px;padding:5px 3px;line-height:1.15">COREB</span>
+                      <span style="flex-shrink:0;width:40px;text-align:center;font-size:12px;font-weight:700;color:#fff;background:#16a34a;border-radius:7px;padding:5px 3px;line-height:1.15">COREB</span>
                       <span style="flex:1;min-width:0;font-size:12px;color:#15803d;line-height:1.4"><b>Vérifier la source Ebola ↗</b><br/><span style="color:#3f8757">Fiche COREB Ebola — zones à risque officielles (garde-fou manuel)</span></span>
                     </a>
                   </sc-if>
@@ -1112,14 +1167,14 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
               </sc-for>
             </div>
 
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#0d9488;margin-bottom:9px">Pays à risque MERS-CoV</div>
+            <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#0d9488;margin-bottom:9px">Pays à risque MERS-CoV</div>
             <div style="display:flex;flex-wrap:wrap;gap:6px;background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;padding:12px;margin-bottom:14px">
               <sc-for list="{{ merZones }}" as="z" hint-placeholder-count="7">
                 <div style="background:#0d9488;color:#fff;border-radius:20px;padding:4px 11px;font-size:12px;font-weight:500">{{ z }}</div>
               </sc-for>
             </div>
 
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#7c3aed;margin-bottom:9px">Zones clade I — Mpox</div>
+            <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#7c3aed;margin-bottom:9px">Zones clade I — Mpox</div>
             <div style="display:flex;flex-wrap:wrap;gap:6px;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:12px;padding:12px;margin-bottom:16px">
               <sc-for list="{{ mpZones }}" as="z" hint-placeholder-count="5">
                 <div style="background:#7c3aed;color:#fff;border-radius:20px;padding:4px 11px;font-size:12px;font-weight:500">{{ z }}</div>
@@ -1127,21 +1182,21 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
             </div>
 
             <a href="https://www.santepubliquefrance.fr" target="_blank" style="display:flex;align-items:center;gap:8px;text-decoration:none;background:#eff6ff;border-radius:12px;padding:12px 14px;font-size:12.5px;font-weight:600;color:#1d4ed8">↗ Vérifier les zones actives — santepubliquefrance.fr</a>
-            <div style="font-size:10.5px;color:#9aa7b6;margin-top:11px;line-height:1.6">Données intégrées par défaut — Ebola : liste SpF du 19/10/2026 et fiche COREB du 28/10/2026 (utilisées hors connexion ou si la synchronisation échoue).</div>
+            <div style="font-size:12px;color:#5b6b7e;margin-top:11px;line-height:1.6">Données intégrées par défaut — Ebola : liste SpF du 19/10/2026 et fiche COREB du 28/10/2026 (utilisées hors connexion ou si la synchronisation échoue).</div>
 
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#0f2d52;margin:20px 0 9px">Sources officielles — où mettre à jour les zones</div>
+            <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#0f2d52;margin:20px 0 9px">Sources officielles — où mettre à jour les zones</div>
             <div style="display:flex;flex-direction:column;gap:8px">
               <sc-for list="{{ sources }}" as="src" hint-placeholder-count="6">
                 <a href="{{ src.url }}" target="_blank" style="text-decoration:none;background:#fff;border:1px solid #eceff3;border-radius:13px;padding:12px 13px;display:flex;align-items:center;gap:11px;box-shadow:0 1px 2px rgba(16,42,77,.04)">
                   <div style="{{ src.badge }}">{{ src.tag }}</div>
-                  <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600;color:#0f2d52;line-height:1.25">{{ src.name }}</div><div style="font-size:11px;color:#8a99ab;margin-top:2px;line-height:1.35">{{ src.note }}</div></div>
+                  <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600;color:#0f2d52;line-height:1.25">{{ src.name }}</div><div style="font-size:12px;color:#5b6b7e;margin-top:2px;line-height:1.35">{{ src.note }}</div></div>
                   <div style="font-size:15px;color:#cbd5e1">↗</div>
                 </a>
               </sc-for>
             </div>
-            <div style="font-size:10.5px;color:#9aa7b6;margin-top:11px;line-height:1.6">Référentiel de classement : définitions de cas HCSP / Santé publique France et fiches COREB Nationale. En cas de doute, l'infectiologue REB référent et le CNR FHV restent décisionnaires.</div>
+            <div style="font-size:12px;color:#5b6b7e;margin-top:11px;line-height:1.6">Référentiel de classement : définitions de cas HCSP / Santé publique France et fiches COREB Nationale. En cas de doute, l'infectiologue REB référent et le CNR FHV restent décisionnaires.</div>
 
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#0f2d52;margin:20px 0 9px">Références par pathogène</div>
+            <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#0f2d52;margin:20px 0 9px">Références par pathogène</div>
             <div style="display:flex;flex-direction:column;gap:8px">
               <sc-for list="{{ pathoRefs }}" as="p" hint-placeholder-count="6">
                 <div style="background:#fff;border:1px solid #eceff3;border-radius:13px;padding:12px 13px;display:flex;align-items:center;gap:10px;box-shadow:0 1px 2px rgba(16,42,77,.04)">
@@ -1155,21 +1210,25 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
           </div>
         </sc-if>
 
+        <sc-if value="{{ showFab }}"><div style="height:70px"></div></sc-if>
       </div>
+      <sc-if value="{{ showFab }}">
+        <a id="reb-fab" href="tel:0692267651" style="position:absolute;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:8px;text-decoration:none;background:#0057a8;color:#fff;border-radius:28px;padding:11px 16px 11px 13px;font-size:13.5px;font-weight:700;box-shadow:0 4px 14px rgba(0,47,100,.35)"><span style="{{ P.iw_phone }};width:20px;height:20px"></span><span style="line-height:1.1">Astreinte REB<br><span style="font-size:12px;font-weight:500;opacity:.9">06 92 26 76 51</span></span></a>
+      </sc-if>
     </div>
   </div>
   <!-- ===== Poste de travail : colonne droite ===== -->
   <div id="reb-right" style="display:none;flex-direction:column;width:340px;flex:none;background:#f3f5f8;border-left:1px solid #dfe5ec;height:100vh;overflow-y:auto;padding:20px 16px">
-    <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#94a3b5;margin:0 2px 8px">Contacts · CHU Nord</div>
+    <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#5b6b7e;margin:0 2px 8px">Contacts · CHU Nord</div>
     <div style="display:flex;flex-direction:column;gap:6px">
       <sc-for list="{{ deskContacts }}" as="c" hint-placeholder-count="6">
         <a href="{{ c.href }}" style="text-decoration:none;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e3e8ee;border-radius:12px;padding:10px 12px">
-          <div style="flex:1;min-width:0"><div style="font-size:12.5px;font-weight:700;color:#0f2d52;line-height:1.25">{{ c.name }}</div><div style="font-size:11px;color:#64748b;line-height:1.3">{{ c.sub }}</div></div>
+          <div style="flex:1;min-width:0"><div style="font-size:12.5px;font-weight:700;color:#0f2d52;line-height:1.25">{{ c.name }}</div><div style="font-size:12px;color:#64748b;line-height:1.3">{{ c.sub }}</div></div>
           <div style="font-size:15px;font-weight:700;color:#0057a8;white-space:nowrap;font-variant-numeric:tabular-nums">{{ c.disp }}</div>
         </a>
       </sc-for>
     </div>
-    <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#94a3b5;margin:20px 2px 8px">Résumé pour le dossier de régulation</div>
+    <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#5b6b7e;margin:20px 2px 8px">Résumé pour le dossier de régulation</div>
     <div style="background:#fff;border:1px solid #e3e8ee;border-radius:14px;padding:14px">
       <sc-if value="{{ deskHasText }}">
         <pre style="white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:12px;color:#1a2230;line-height:1.55;margin:0;max-height:46vh;overflow-y:auto">{{ deskText }}</pre>
@@ -1179,7 +1238,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
         <div style="font-size:12.5px;color:#64748b;line-height:1.55">Le résumé (classement, critères, conduite à tenir) apparaît ici dès la fin du triage, prêt à coller dans le logiciel de régulation.</div>
       </sc-if>
     </div>
-    <div style="font-size:10.5px;color:#9aa7b6;line-height:1.55;margin-top:14px;text-align:center">Aide à la décision — ne se substitue pas à l'avis de l'infectiologue référent</div>
+    <div style="font-size:12px;color:#5b6b7e;line-height:1.55;margin-top:14px;text-align:center">Aide à la décision — ne se substitue pas à l'avis de l'infectiologue référent</div>
   </div>
 </div>
 </x-dc>
@@ -1196,13 +1255,13 @@ class Component extends DCLogic {
     eb:{ short:'Ebola', name:'Maladie à virus Ebola', family:'Filovirus', window:21, color:'#dc2626', tint:'#fde0e0',
       zones:[{tag:'RDC — Province',name:'Ituri',cap:'Bunia',risk:'high'},{tag:'RDC — Province',name:'Nord-Kivu',cap:'Goma',risk:'high'},{tag:'RDC — Province',name:'Sud-Kivu',cap:'Bukavu',risk:'high'},{tag:'RDC — Province',name:'Haut-Uélé',cap:'Isiro',risk:'high'},{tag:'RDC — Province',name:'Bas-Uélé',cap:'Buta',risk:'high'},{tag:'RDC — Province',name:'Tshopo',cap:'Kisangani',risk:'high'},{tag:'RDC — Province',name:'Nord-Ubangi',cap:'Gbadolite',risk:'high'},{tag:'RDC — Province',name:'Sud-Ubangi',cap:'Gemena',risk:'high'}] },
     marburg:{ short:'Marburg', name:'Maladie à virus Marburg', family:'Filovirus', window:21, color:'#b91c1c', tint:'#fbd5d5',
-      zones:[{tag:'Afrique de l\u2019Est',name:'Éthiopie',cap:'Épidémie 2025-26',risk:'high'},{tag:'Afrique de l\u2019Est',name:'Tanzanie · Rwanda',cap:'Épidémies récentes',risk:'high'},{tag:'Afrique centrale',name:'Guinée Équat. · RDC',cap:'',risk:'medium'},{tag:'Cas signalés',name:'Angola · Ouganda · Kenya',cap:'Ghana · Afr. du Sud',risk:'medium'}],
+      zones:[{tag:'Afrique de l\u2019Est',name:'Tanzanie · Rwanda',cap:'Épidémies 2024-2025',risk:'medium'},{tag:'Afrique de l\u2019Est',name:'Éthiopie',cap:'Épidémie close le 26/01/2026',risk:'medium'},{tag:'Afrique centrale et de l\u2019Ouest',name:'Guinée équat. · Guinée',cap:'RDC · Angola',risk:'medium'},{tag:'Cas signalés',name:'Ouganda · Kenya',cap:'Ghana · Afr. du Sud',risk:'medium'}],
       sym:['Fièvre > 38 °C de début brutal','Asthénie','Algies diffuses / myalgies','Céphalées','Douleurs abdominales','Conjonctivite','Toux / dyspnée / douleur thoracique','Après J5 : dysphagie, odynophagie','Après J5 : diarrhées, vomissements','Syndrome hémorragique','Méningo-encéphalite / encéphalopathie (tardif)'],
       exp:['Contact étroit avec chauves-souris Rousettus (mines, grottes)','Contact direct avec fluides d\u2019un patient symptomatique / possible / confirmé / guéri','Contact indirect (objets, surfaces contaminés)','Participation à des cérémonies d\u2019inhumation','Contact avec un animal possiblement infecté'] },
     lassa:{ short:'Lassa', name:'Fièvre de Lassa', family:'Arénavirus', window:21, color:'#c2410c', tint:'#fde4d3',
       zones:[{tag:'Afrique de l\u2019Ouest',name:'Nigeria',cap:'Endémique · foyers ++',risk:'high'},{tag:'Afrique de l\u2019Ouest',name:'Sierra Leone · Libéria',cap:'',risk:'high'},{tag:'Afrique de l\u2019Ouest',name:'Guinée · Bénin · Togo',cap:'',risk:'medium'},{tag:'Afrique de l\u2019Ouest',name:'Ghana · Mali · RCA',cap:'Cameroun · RDC',risk:'medium'}],
       sym:['Fièvre > 38 °C de début brutal','Asthénie','Algies diffuses / myalgies','Céphalées','Douleurs abdominales','Conjonctivite','Toux / dyspnée / douleur thoracique','Après J5 : dysphagie, odynophagie','Après J5 : diarrhées, vomissements','Syndrome hémorragique','Méningo-encéphalite / encéphalopathie (tardif)'],
-      exp:['Contact direct avec rongeurs Mastomys (rat plurimammaire)','Contact avec denrées / objets souillés par urines-déjections de rongeurs','Inhalation de poussières contaminées','Contact direct avec fluides d\u2019un patient symptomatique'] },
+      exp:['Contact direct avec rongeurs Mastomys (rat plurimammaire)','Contact avec denrées / objets souillés par urines-déjections de rongeurs','Inhalation de poussières contaminées','Contact avec les fluides biologiques d\u2019un patient suspect, possible, confirmé ou guéri'] },
     fhcc:{ short:'FHCC', name:'Fièvre hémorragique de Crimée-Congo', family:'Nairovirus (tique)', window:14, color:'#9d174d', tint:'#fbd5e6',
       zones:[{tag:'Europe du Sud',name:'Espagne · Portugal',cap:'',risk:'medium'},{tag:'Balkans · Caucase',name:'Bulgarie · Grèce · Géorgie',cap:'Albanie · Ukraine · Russie',risk:'high'},{tag:'Moyen-Orient · Asie',name:'Turquie · Moyen-Orient',cap:'Afrique subsah.',risk:'high'},{tag:'France hexag.',name:'Pourtour méditerr.',cap:'Tiques détectées dès 2023',risk:'medium'}],
       sym:['Fièvre > 38 °C d\u2019apparition brutale','Syndrome pseudo-grippal','Céphalées','Nausées / vomissements','Diarrhées','Poly-adénopathies','Phase hémorragique (J7-J10) : épistaxis, hématémèse, méléna','Ecchymoses cutanées / muqueuses','Troubles neuro · défaillance multiviscérale · choc / CIVD'],
@@ -1233,7 +1292,7 @@ class Component extends DCLogic {
     [/cephal/,'brain'],[/meningo|encephal|confusion|neuro|paralys/,'brain'],[/asthenie|fatigue|malaise|signes generaux|pseudo-grippal/,'battery_1'],
     [/myalg|arthralg|algie|courbature/,'bone'],[/vomiss|nausee|dysphagie|odynophagie|deglut/,'mood_sick'],[/diarrhee/,'toilet_paper'],
     [/conjonctiv/,'eye'],[/toux|dyspnee|thorac|respir|pneumo|sdra/,'lungs'],[/eruption|petech|cutane|lesion|escarre|erytheme/,'bandage'],
-    [/hypotension|choc|civd|defaillance|renale|hepat/,'heartbeat'],[/immunodep|chronique/,'shield_half'],[/abdomin/,'stethoscope'],[/adenopathie/,'stethoscope']
+    [/hypotension|choc|civd|defaillance|renale|hepat|sepsis|prostration/,'heartbeat'],[/puce/,'bug'],[/bubon/,'stethoscope'],[/immunodep|chronique/,'shield_half'],[/abdomin/,'stethoscope'],[/adenopathie/,'stethoscope']
   ];
   norm(t){ return String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
   iconFor(label){ const t=this.norm(label); for(const r of this.ICON_RULES){ if(r[0].test(t)) return r[1]; } return 'stethoscope'; }
@@ -1269,7 +1328,12 @@ class Component extends DCLogic {
     this.setState({zoneUrl:u, theme:th});
     // Synchro automatique au lancement (silencieuse, repli hors-ligne)
     this.autoSyncZones(u);
+    // Bouton / geste « retour » du téléphone : revient à l'étape précédente au lieu de quitter l'appli
+    this._onPop=()=>{ this._guard=false; if(this.state.screen!=='home') this.back(); };
+    window.addEventListener('popstate',this._onPop);
+    const upd=()=>this.setState({online:navigator.onLine}); window.addEventListener('online',upd); window.addEventListener('offline',upd);
   }
+  componentDidUpdate(){ if(this.state.screen!=='home' && !this._guard){ try{ history.pushState({reb:1},''); this._guard=true; }catch(e){} } }
 
   autoSyncZones = async (url)=>{
     if(!url) return;
@@ -1277,10 +1341,10 @@ class Component extends DCLogic {
       const res=await fetch(url,{cache:'no-store'}); if(!res.ok) throw new Error('HTTP '+res.status);
       const data=await res.json();
       const z=this.normalizeZones(data);
-      if(!z.fhv && !z.mers && !z.mpox) return;
+      if(!z.fhv && !z.mers && !z.mpox){ this.setState({syncFail:true}); return; }
       try{ localStorage.setItem('reb_zone_url',url); }catch(e){}
-      this.setState({remoteMeta:z.meta||null,remoteFhv:z.fhv,remoteMers:z.mers,remoteMpox:z.mpox,zoneStatus:'✓ Zones synchronisées automatiquement ('+this.now()+').',zoneStatusKind:'ok'});
-    }catch(err){ /* hors-ligne : on garde les dernières zones connues, aucune alerte */ }
+      this.setState({syncFail:false,remoteMeta:z.meta||null,remoteFhv:z.fhv,remoteMers:z.mers,remoteMpox:z.mpox,zoneStatus:'✓ Zones synchronisées automatiquement ('+this.now()+').',zoneStatusKind:'ok'});
+    }catch(err){ /* hors-ligne : on garde les dernières zones connues */ this.setState({syncFail:true}); }
   };
 
   scrollTop(){ requestAnimationFrame(()=>{ const el=document.getElementById('reb-scroll'); if(el) el.scrollTop=0; }); }
@@ -1292,8 +1356,8 @@ class Component extends DCLogic {
 
   ag(){ const f=this.FHV[this.state.agent]||this.FHV.eb; const rz=this.state.remoteFhv&&this.state.remoteFhv[this.state.agent]; return rz?Object.assign({},f,{zones:rz}):f; }
 
-  startFhv = (k)=>{ this.setState({ebLieu:'dom',agent:k,screen:'eb_clin',ebSym:[],ebVA:[],ebVB:false,ebVC:false,ebSub:null}); this.scrollTop(); };
-  startMers = ()=>{ this.setState({ebLieu:'dom',screen:'me_intro',meClin:null}); this.scrollTop(); };
+  startFhv = (k)=>{ this.setState({ebZones:[],ebLieu:'dom',agent:k,screen:'eb_clin',ebSym:[],ebVA:[],ebVB:false,ebVC:false,ebSub:null}); this.scrollTop(); };
+  startMers = ()=>{ this.setState({meCountries:[],ebLieu:'dom',screen:'me_intro',meClin:null}); this.scrollTop(); };
   startMpox = ()=>{ this.setState({screen:'mp_intro',mpSel:{}}); this.scrollTop(); };
   restart = ()=>{ this.setState({lastResult:null,spf:{},spfStore:{},spfForm:'eb',ip:{},toolStack:[]}); this.go('home'); };
 
@@ -1645,6 +1709,7 @@ class Component extends DCLogic {
       ...this.mpVals(),
       ...this.orientVals(),
       ...this.glossVals(),
+      ...this.paysVals(),
       P: this.P, isEbola: s.agent==='eb', isFhcc: s.agent==='fhcc',
       openFhcc1:this.openFhcc1, openFhcc2:this.openFhcc2, tabFhcc1:this.tabFhcc1, tabFhcc2:this.tabFhcc2,
       spfTitle:this.spfDef().title, spfSub:this.spfDef().sub, spfDoc:this.spfDef().doc, spfDocLabel:this.spfDef().docLabel,
@@ -1662,11 +1727,11 @@ class Component extends DCLogic {
   }
 
   back = ()=>{
-    const m={ gx_clin:'home', gx_expo:'gx_clin', gx_prof:'gx_expo', gx_res_p:(this.gxA().excr?'gx_prof':'gx_expo'), gx_res_i:'home', eb_clin:'home', eb_zone:'eb_clin', eb_crit:'eb_zone', eb_profil:'eb_crit', eb_res:'eb_profil', eb_none:'home', eb_exclu:'home',
+    const m={ gx_clin:'home', gx_expo:'gx_clin', gx_prof:'gx_expo', gx_res_p:(this.gxA().prof?'gx_prof':'gx_expo'), gx_res_i:'home', eb_clin:'home', eb_zone:'eb_clin', eb_crit:'eb_zone', eb_profil:'eb_crit', eb_res:'eb_profil', eb_none:'home', eb_exclu:'home',
       me_intro:'home', me_clin:'me_intro', me_immuno:'me_clin', me_expo:'me_clin', me_res_p:'me_expo', me_res_i:'me_clin',
       mp_intro:'home', mp_clin:'mp_intro', mp_epi:'mp_clin', mp_res_p:'mp_epi', mp_res_i:'mp_clin',
       fiche:'home', contacts:'home', settings:'home' };
-    if(this.state.screen==='interp'||this.state.screen==='spf'||this.state.screen==='gloss'){ const st=(this.state.toolStack||[]).slice(); const p=st.pop()||'home'; this.setState({toolStack:st}); this.go(p); return; }
+    if(this.state.screen==='interp'||this.state.screen==='spf'||this.state.screen==='gloss'||this.state.screen==='pays'){ const st=(this.state.toolStack||[]).slice(); const p=st.pop()||'home'; this.setState({toolStack:st}); this.go(p); return; }
     this.go(m[this.state.screen]||'home');
   };
 
@@ -1691,7 +1756,15 @@ class Component extends DCLogic {
            {l:'Exposition aux rongeurs lors d’un séjour en Amérique du Sud (Argentine, Chili…)',andes:1},{l:'Contact proche et prolongé avec un malade (foyer, contact intime, chambre ou véhicule partagés)',andes:1}],
       zones:'Europe du Nord et du Centre (dont le Nord-Est de l’hexagone), Balkans, Asie (Chine, Corée) : fièvre hémorragique avec syndrome rénal. Amériques (Argentine, Chili : virus Andes, transmissible entre humains) : syndrome cardiopulmonaire. Guyane : virus Maripa. Océan Indien : variant du virus Thailand décrit à Madagascar (caractère zoonotique non démontré).',
       diff:'Paludisme, dengue, leptospirose, grippe, COVID-19, pneumonie bactérienne, bactériémie.' },
-    fvr:{ short:'FVR', name:'Fièvre de la vallée du Rift', family:'Phlebovirus (arbovirose) · groupe 3', color:'#0e7490', tint:'#cffafe', excr:1,
+
+    peste:{ short:'Peste', name:'Peste (Yersinia pestis)', family:'Bactérie · groupe 3 · MOT · DO', color:'#7f1d1d', tint:'#fee2e2', prof:1,
+      src:'Fiche REB Peste DGS / COREB du 18/07/2024', delayTxt:'Signes apparus 1 à 7 jours après l’exposition (bubonique 2 à 5 j, pulmonaire primitive 1 à 4 j)',
+      sym:['Fièvre élevée (38 à 41 °C), altération de l’état général','Adénopathie douloureuse et inflammatoire (bubon), souvent inguinale','Toux, douleur thoracique, expectoration ou hémoptysie, dyspnée','Sepsis grave, prostration, défaillance multiviscérale','Signes digestifs','Obnubilation, signes méningés ou pharyngés (formes atypiques)'],
+      exp:[{l:'Séjour en zone d’endémie (Madagascar : Hautes Terres centrales, recrudescence de septembre à avril)'},{l:'Piqûres de puces, contact avec des rongeurs morts (rats)'},
+           {l:'Contact direct avec un animal infecté'},{l:'Contact proche avec un malade qui tousse (peste pulmonaire)'},{l:'Contact avec un patient suspect ou ses échantillons biologiques (soins, laboratoire)'}],
+      zones:'Madagascar : peste endémique (75 % des cas mondiaux signalés à l’OMS), surtout sur les Hautes Terres centrales au-dessus de 800 m, avec une recrudescence de septembre à avril ; épidémie urbaine de peste pulmonaire en 2017. Cas sporadiques ailleurs (Afrique, Asie, Amériques).',
+      diff:'Paludisme (co-infection possible), pneumonies bactériennes, sepsis, adénites infectieuses.' },
+    fvr:{ short:'FVR', name:'Fièvre de la vallée du Rift', family:'Phlebovirus (arbovirose) · groupe 3', color:'#0e7490', tint:'#cffafe', excr:1, prof:1,
       src:'Fiche COREB Fièvre de la vallée du Rift du 31/03/2026', delayTxt:'Signes apparus moins de 6 jours après l’exposition',
       sym:['Fièvre d’apparition brutale / syndrome pseudo-grippal','Algies diffuses','Céphalées','Syndrome méningé','Vomissements','Fausse couche spontanée','Syndrome hémorragique, hépatite sévère (J2-J4)','Baisse d’acuité visuelle, flou visuel (S1-S3)','Méningo-encéphalite, troubles de la conscience (S1-S4)'],
       exp:[{l:'Contact avec un animal d’élevage (ovins, caprins, bovins) malade, mort ou avortons : abattage, dépeçage, mise bas, soins vétérinaires'},
@@ -1700,16 +1773,23 @@ class Component extends DCLogic {
       zones:'Afrique (épidémies fréquentes en Afrique de l’Ouest ; Sénégal, région de Saint-Louis : épidémie close le 10/01/2026) et péninsule arabique (Yémen, Arabie saoudite). Flambées après des précipitations excessives.',
       diff:'Paludisme, infections bactériennes (méningococcie, salmonellose, leptospirose), viroses (grippe, hépatite, fièvre jaune, dengue, chikungunya). Selon l’exposition, évoquer une autre fièvre hémorragique virale.' }
   };
+
+  GX_PROF = {
+    fvr:{ q:'Profil clinique du patient', help:'Excréteur = diarrhées, vomissements, hémorragies (points de ponction, hématémèse, méléna, rectorragie, épistaxis, hémoptysie).',
+      opts:[{k:'ne',l:'Non excréteur',ic:'shield_half'},{k:'ex',l:'Excréteur',ic:'droplet'}] },
+    peste:{ q:'Forme clinique', help:'La forme pulmonaire est très contagieuse (gouttelettes) dès les symptômes et jusqu’à 3 jours après un traitement efficace.',
+      opts:[{k:'pulm',l:'Forme pulmonaire',sub:'Toux, expectoration, hémoptysie, dyspnée',ic:'lungs'},{k:'bub',l:'Forme bubonique ou septicémique',sub:'Bubon, sepsis — sans signe respiratoire',ic:'stethoscope'}] } };
   gxA(){ return this.GX[this.state.gx]||this.GX.hanta; }
   startGx(k){ this.setState({ebLieu:'dom',gx:k,gxSym:[],gxExp:[],gxSub:null,screen:'gx_clin'}); this.scrollTop(); }
   startHanta = ()=>this.startGx('hanta');
+  startPeste = ()=>this.startGx('peste');
   startFvr = ()=>this.startGx('fvr');
   gxToggle(key,i){ this.setState(s=>{ const a=(s[key]||[]).slice(); const k=a.indexOf(i); k<0?a.push(i):a.splice(k,1); return {[key]:a}; }); }
   gxImprob(why){ const a=this.gxA(); this.setResult({agentName:a.name,short:a.short,family:a.family,badge:'CAS PEU PROBABLE',kind:'green',date:this.now(),criteria:[why],actions:['Précautions standard','Diagnostics différentiels : '+a.diff,'Réévaluer si évolution ou nouvelle exposition']}); this.go('gx_res_i'); }
   gxClinNone = ()=>this.gxImprob('Aucun signe clinique compatible');
   gxClinNext = ()=>{ if((this.state.gxSym||[]).length) this.go('gx_expo'); };
   gxExpNone = ()=>this.gxImprob('Signes compatibles mais aucune exposition à risque');
-  gxExpNext = ()=>{ if(!(this.state.gxExp||[]).length) return; if(this.gxA().excr) this.go('gx_prof'); else this.gxPossible(); };
+  gxExpNext = ()=>{ if(!(this.state.gxExp||[]).length) return; if(this.gxA().prof) this.go('gx_prof'); else this.gxPossible(); };
   gxSetNe = ()=>this.setState({gxSub:'ne'});
   gxSetEx = ()=>this.setState({gxSub:'ex'});
   gxProfNext = ()=>{ if(this.state.gxSub) this.gxPossible(); };
@@ -1728,6 +1808,21 @@ class Component extends DCLogic {
         epi: andes?['SHA','Gants non stériles (1 paire)','FFP2','Lunettes si projection','Surblouse étanche / casaque','Charlotte']:['Précautions standard'],
         epiNote: andes?'Équipe formée, binôme, pas d’étudiant · DASRI incinération, Javel 0,5 % ou virucide EN 14476.':'Pas de recommandation spécifique pour les soignants (fiche COREB) — à adapter avec l’infectiologue REB.',
         ttt:'Signes de gravité : détresse respiratoire, choc cardiogénique. Traitement symptomatique et réanimation précoce (ventilation, ECMO, dialyse) ; traitement d’épreuve selon l’exposition (antipaludique et/ou C3G). Pas d’antiviral ni de vaccin.' };
+    }
+    if(s.gx==='peste'){ const pu=s.gxSub==='pulm';
+      return { chip: pu?'Forme pulmonaire':'Forme bubonique / septicémique', chipRed:pu,
+        sub: pu?'Très contagieuse par gouttelettes dès les symptômes et jusqu’à 3 jours après un traitement efficace.':'Précautions standard ; réévaluer si toux ou signes respiratoires (forme pulmonaire secondaire).',
+        actions:[ pu?{ic:'a_door',h:'<b>Chambre seule</b> ou secteur dédié · masque chirurgical porté par le patient'}:{ic:'a_bandage',h:'<b>Couvrir le bubon</b> · précautions standard vis-à-vis des liquides biologiques'},
+          {ic:'s_phone',h:'<b>Astreinte REB CHU Nord</b> — classement du cas',tel:AST},
+          {ic:'s_bell_ringing',h:'<b>Signalement ARS</b> — maladie à déclaration obligatoire ; enquête sur la source de contamination',tel:ARS},
+          {ic:'r_test_pipe',h:'<b>Prélever au plus tôt, sans retarder le traitement</b> : hémocultures'+(pu?', prélèvements respiratoires (en FFP2)':', ponction du bubon (pus)')+' → laboratoire LSB3, triple emballage'},
+          {ic:'r_test_pipe',h:'<b>CNR de la peste</b> (Institut Pasteur, Paris) — identification et antibiogramme',tel:'0145688327'},
+          {ic:'n_first_aid_kit',h:'<b>Antibiothérapie immédiate</b> : forme grave → quinolone + aminoside IV/IM ; patient stable → ciprofloxacine 500 mg × 2/j ou lévofloxacine 500 mg/j per os (si contre-indication : doxycycline ou cotrimoxazole) ; durée ≥ 5 à 7 jours'},
+          {ic:'s_users',h:'<b>Personnes exposées</b> : prophylaxie immédiate 7 jours (ciprofloxacine 500 mg × 2/j ou doxycycline 100 mg × 2/j) ; masque chirurgical, secteur dédié'} ],
+        epiTitle: pu?'EPI — précautions gouttelettes':'EPI — précautions standard renforcées',
+        epi: pu?['Surblouse','Masque chirurgical','Lunettes','FFP2 si geste aérosolisant (dont prélèvements respiratoires)']:['Tablier','Gants','Lunettes','Hygiène des mains'],
+        epiNote:'Déchets : filière DASRI avec incinération. Yersinia pestis : agent du groupe 3, MOT, déclaration obligatoire.',
+        ttt:'Rechercher les signes de gravité (sepsis, détresse respiratoire) : hospitalisation si présents. Posologies pédiatriques et formes graves : voir la fiche REB Peste.' };
     }
     const ex=s.gxSub==='ex';
     return { chip: ex?'Excréteur':'Non excréteur', chipRed:ex,
@@ -1755,13 +1850,14 @@ class Component extends DCLogic {
       gxExpItems:a.exp.map((e,i)=>{ const on=(s.gxExp||[]).includes(i); return {label:e.l,onClick:()=>this.gxToggle('gxExp',i),style:this.chkStyle(on),cb:this.chkBox(on),mark:on?'✓':'',pic:this.picFor(e.l,on)}; }),
       gxClinNone:this.gxClinNone, gxClinNext:this.gxClinNext, gxExpNone:this.gxExpNone, gxExpNext:this.gxExpNext,
       gxClinLabel:nS+' signe'+(nS!==1?'s':'')+' — Continuer', gxClinBtn:nS?primaryOn:primaryOff,
-      gxExpLabel:a.excr?'Continuer':'Classer le cas', gxExpBtn:nE?primaryOn:primaryOff,
+      gxExpLabel:a.prof?'Continuer':'Classer le cas', gxExpBtn:nE?primaryOn:primaryOff,
       gxSetNe:this.gxSetNe, gxSetEx:this.gxSetEx, gxProfNext:this.gxProfNext, gxProfBtn:s.gxSub?primaryOn:primaryOff,
-      gxNeStyle:this.chkStyle(s.gxSub==='ne'), gxExStyle:this.chkStyle(s.gxSub==='ex'),
+      gxProfQ:(this.GX_PROF[s.gx]||{}).q||'', gxProfHelp:(this.GX_PROF[s.gx]||{}).help||'',
+      gxProfOpts:((this.GX_PROF[s.gx]||{}).opts||[]).map(o=>({ l:o.l, sub:o.sub||'', hasSub:!!o.sub, pic:this.P[(s.gxSub===o.k?'t_':'s_')+o.ic], st:this.chkStyle(s.gxSub===o.k), onClick:()=>this.setState({gxSub:o.k}) })),
       gxChip:pl.chip, gxChipStyle:'display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;border-radius:20px;padding:5px 12px;'+(pl.chipRed?'background:#991b1b;color:#fff':'background:#fef3c7;color:#92400e;border:1px solid #fcd34d'),
       gxSub:pl.sub, gxActions:pl.actions.map(x=>({pic:this.P[x.ic],segs:x.h.split(/(<b>.*?<\/b>)/).filter(Boolean).map(z=>({t:z.replace(/<\/?b>/g,''),st:z.indexOf('<b>')===0?'font-weight:700':''})),hasTel:!!x.tel,href:'tel:'+(x.tel||'')})),
       gxEpiTitle:pl.epiTitle, gxEpi:pl.epi, gxEpiNote:pl.epiNote, gxTtt:pl.ttt,
-      startHanta:this.startHanta, startFvr:this.startFvr, gxOrient:(s.gx==='fvr'||this.gxIsAndes()) };
+      startHanta:this.startHanta, startFvr:this.startFvr, startPeste:this.startPeste, gxOrient:(s.gx==='fvr'||s.gx==='peste'||this.gxIsAndes()) };
   }
 
   // Orientation d'un cas possible (groupes 3 et 4) selon le lieu — d'après la procédure générique COREB (points 7 à 9), la fiche COREB Ebola 28/10/2026 et les protocoles SMIT-REB-001 / 011 (★ = adaptation locale)
@@ -1800,11 +1896,40 @@ class Component extends DCLogic {
     return { orTabDom:tab(L==='dom'), orTabEs:tab(L==='es'), orTabEsr:tab(L==='esr'), setLieuDom:this.setLieuDom, setLieuEs:this.setLieuEs, setLieuEsr:this.setLieuEsr,
       orItems:o.items.map(x=>({pic:this.P[x.ic],segs:this.rowSegs(x.h),hasTel:!!x.tel,href:'tel:'+(x.tel||'')})) }; }
 
-  GLOSS = [{"t": "AES", "d": "Accident d’exposition au sang"}, {"t": "AEV", "d": "Accident d’exposition à un risque viral"}, {"t": "AINS", "d": "Anti-inflammatoires non stéroïdiens"}, {"t": "ARS / ARS OI", "d": "Agence régionale de santé (Océan Indien) — signalement, coordination"}, {"t": "AS", "d": "Aide-soignant(e)"}, {"t": "C3G", "d": "Céphalosporine de 3e génération"}, {"t": "Cas possible", "d": "Cas suspect validé par la triade d’expertise : isolement, signalement, prélèvement pour confirmation"}, {"t": "Cas suspect", "d": "Patient avec signes cliniques et exposition compatibles, avant classement"}, {"t": "CAT", "d": "Conduite à tenir"}, {"t": "CeGIDD", "d": "Centre gratuit d’information, de dépistage et de diagnostic (VIH, hépatites, IST)"}, {"t": "CIVD", "d": "Coagulation intravasculaire disséminée"}, {"t": "CNR", "d": "Centre national de référence (FHV, arbovirus, hantavirus…) — confirmation biologique"}, {"t": "COREB", "d": "Mission nationale de coordination opérationnelle du risque épidémique et biologique"}, {"t": "CSP", "d": "Code de la santé publique"}, {"t": "DASRI", "d": "Déchets d’activités de soins à risques infectieux"}, {"t": "DECT", "d": "Téléphone sans fil interne de l’hôpital"}, {"t": "DO", "d": "Déclaration obligatoire"}, {"t": "ECMO", "d": "Oxygénation par membrane extracorporelle"}, {"t": "EDTA", "d": "Tube à bouchon violet (anticoagulant EDTA)"}, {"t": "EN · LN", "d": "Anglais · lingala (questions traduites)"}, {"t": "EOH", "d": "Équipe opérationnelle d’hygiène"}, {"t": "EPI", "d": "Équipement de protection individuelle"}, {"t": "ES", "d": "Établissement de santé"}, {"t": "ESR", "d": "Établissement de santé de référence REB"}, {"t": "ESRR", "d": "ESR régional (CHU de La Réunion, site Félix Guyon)"}, {"t": "Excréteur", "d": "Patient avec diarrhées, vomissements ou hémorragies : risque de transmission maximal"}, {"t": "FFP2 / FFP3", "d": "Appareil de protection respiratoire filtrant (fit-check à chaque pose)"}, {"t": "FHCC", "d": "Fièvre hémorragique de Crimée-Congo"}, {"t": "FHSR", "d": "Fièvre hémorragique avec syndrome rénal (hantavirus)"}, {"t": "FHV", "d": "Fièvre hémorragique virale (Ebola, Marburg, Lassa, FHCC…)"}, {"t": "FVR", "d": "Fièvre de la vallée du Rift"}, {"t": "Groupe 3 / 4", "d": "Classement des agents pathogènes par niveau de risque (4 = le plus élevé, ex. Ebola)"}, {"t": "HCSP", "d": "Haut Conseil de la santé publique"}, {"t": "IDE", "d": "Infirmier(ère) diplômé(e) d’État"}, {"t": "IRA", "d": "Infection respiratoire aiguë"}, {"t": "IST", "d": "Infection sexuellement transmissible"}, {"t": "J5, S1-S3", "d": "Jour 5, semaines 1 à 3 après le début des signes"}, {"t": "LBA", "d": "Lavage broncho-alvéolaire"}, {"t": "LSB3", "d": "Laboratoire de sécurité biologique de niveau 3"}, {"t": "MDO", "d": "Maladie à déclaration obligatoire"}, {"t": "MERS-CoV", "d": "Coronavirus du syndrome respiratoire du Moyen-Orient"}, {"t": "ML", "d": "Manchettes longues (gants)"}, {"t": "MPXV", "d": "Virus mpox (orthopoxvirus)"}, {"t": "NRBC", "d": "Nucléaire, radiologique, biologique, chimique (chambre NRBC de l’UHCD)"}, {"t": "NSP", "d": "Ne sait pas"}, {"t": "OMS", "d": "Organisation mondiale de la santé"}, {"t": "PEC", "d": "Prise en charge"}, {"t": "RDC", "d": "République démocratique du Congo"}, {"t": "REB", "d": "Risque épidémique et biologique"}, {"t": "RGPD", "d": "Règlement général sur la protection des données"}, {"t": "RT-PCR", "d": "Amplification génique (détection du virus)"}, {"t": "SAMU / Centre 15", "d": "Service d’aide médicale urgente — régulation et transport sécurisé"}, {"t": "SDRA", "d": "Syndrome de détresse respiratoire aiguë"}, {"t": "SHA", "d": "Solution hydro-alcoolique (friction des mains)"}, {"t": "SMIT", "d": "Service de maladies infectieuses et tropicales"}, {"t": "SpF", "d": "Santé publique France"}, {"t": "Triade d’expertise", "d": "Infectiologue référent REB + SAMU-Centre 15 + ARS (avec le CNR) pour classer le cas"}, {"t": "Type 3B", "d": "Combinaison étanche aux liquides et aux agents biologiques"}, {"t": "UHCD", "d": "Unité d’hospitalisation de courte durée (urgences)"}, {"t": "UIS", "d": "Unité d’isolement spécifique du SMIT"}, {"t": "UN 3373", "d": "Triple emballage réglementaire des échantillons biologiques (catégorie B)"}, {"t": "UU", "d": "Usage unique"}];
+  GLOSS = [{"t": "AES", "d": "Accident d’exposition au sang"}, {"t": "AEV", "d": "Accident d’exposition à un risque viral"}, {"t": "AINS", "d": "Anti-inflammatoires non stéroïdiens"}, {"t": "ARS / ARS OI", "d": "Agence régionale de santé (Océan Indien) — signalement, coordination"}, {"t": "AS", "d": "Aide-soignant(e)"}, {"t": "Bubon", "d": "Adénopathie douloureuse et inflammatoire de la peste bubonique"}, {"t": "C3G", "d": "Céphalosporine de 3e génération"}, {"t": "Cas possible", "d": "Cas suspect validé par la triade d’expertise : isolement, signalement, prélèvement pour confirmation"}, {"t": "Cas suspect", "d": "Patient avec signes cliniques et exposition compatibles, avant classement"}, {"t": "CAT", "d": "Conduite à tenir"}, {"t": "CeGIDD", "d": "Centre gratuit d’information, de dépistage et de diagnostic (VIH, hépatites, IST)"}, {"t": "CIVD", "d": "Coagulation intravasculaire disséminée"}, {"t": "CNR", "d": "Centre national de référence (FHV, arbovirus, hantavirus…) — confirmation biologique"}, {"t": "COREB", "d": "Mission nationale de coordination opérationnelle du risque épidémique et biologique"}, {"t": "CSP", "d": "Code de la santé publique"}, {"t": "DASRI", "d": "Déchets d’activités de soins à risques infectieux"}, {"t": "DECT", "d": "Téléphone sans fil interne de l’hôpital"}, {"t": "DO", "d": "Déclaration obligatoire"}, {"t": "ECMO", "d": "Oxygénation par membrane extracorporelle"}, {"t": "EDTA", "d": "Tube à bouchon violet (anticoagulant EDTA)"}, {"t": "EN · LN", "d": "Anglais · lingala (questions traduites)"}, {"t": "EOH", "d": "Équipe opérationnelle d’hygiène"}, {"t": "EPI", "d": "Équipement de protection individuelle"}, {"t": "ES", "d": "Établissement de santé"}, {"t": "ESR", "d": "Établissement de santé de référence REB"}, {"t": "ESRR", "d": "ESR régional (CHU de La Réunion, site Félix Guyon)"}, {"t": "Excréteur", "d": "Patient avec diarrhées, vomissements ou hémorragies : risque de transmission maximal"}, {"t": "FFP2 / FFP3", "d": "Appareil de protection respiratoire filtrant (fit-check à chaque pose)"}, {"t": "FHCC", "d": "Fièvre hémorragique de Crimée-Congo"}, {"t": "FHSR", "d": "Fièvre hémorragique avec syndrome rénal (hantavirus)"}, {"t": "FHV", "d": "Fièvre hémorragique virale (Ebola, Marburg, Lassa, FHCC…)"}, {"t": "FVR", "d": "Fièvre de la vallée du Rift"}, {"t": "Groupe 3 / 4", "d": "Classement des agents pathogènes par niveau de risque (4 = le plus élevé, ex. Ebola)"}, {"t": "HCSP", "d": "Haut Conseil de la santé publique"}, {"t": "IDE", "d": "Infirmier(ère) diplômé(e) d’État"}, {"t": "IRA", "d": "Infection respiratoire aiguë"}, {"t": "IST", "d": "Infection sexuellement transmissible"}, {"t": "J5, S1-S3", "d": "Jour 5, semaines 1 à 3 après le début des signes"}, {"t": "LBA", "d": "Lavage broncho-alvéolaire"}, {"t": "LSB3", "d": "Laboratoire de sécurité biologique de niveau 3"}, {"t": "MDO", "d": "Maladie à déclaration obligatoire"}, {"t": "MERS-CoV", "d": "Coronavirus du syndrome respiratoire du Moyen-Orient"}, {"t": "ML", "d": "Manchettes longues (gants)"}, {"t": "MOT", "d": "Micro-organismes et toxines hautement pathogènes (réglementation spécifique)"}, {"t": "MPXV", "d": "Virus mpox (orthopoxvirus)"}, {"t": "NRBC", "d": "Nucléaire, radiologique, biologique, chimique (chambre NRBC de l’UHCD)"}, {"t": "NSP", "d": "Ne sait pas"}, {"t": "OMS", "d": "Organisation mondiale de la santé"}, {"t": "PEC", "d": "Prise en charge"}, {"t": "RDC", "d": "République démocratique du Congo"}, {"t": "REB", "d": "Risque épidémique et biologique"}, {"t": "RGPD", "d": "Règlement général sur la protection des données"}, {"t": "RT-PCR", "d": "Amplification génique (détection du virus)"}, {"t": "SAMU / Centre 15", "d": "Service d’aide médicale urgente — régulation et transport sécurisé"}, {"t": "SDRA", "d": "Syndrome de détresse respiratoire aiguë"}, {"t": "SHA", "d": "Solution hydro-alcoolique (friction des mains)"}, {"t": "SMIT", "d": "Service de maladies infectieuses et tropicales"}, {"t": "SpF", "d": "Santé publique France"}, {"t": "Triade d’expertise", "d": "Infectiologue référent REB + SAMU-Centre 15 + ARS (avec le CNR) pour classer le cas"}, {"t": "Type 3B", "d": "Combinaison étanche aux liquides et aux agents biologiques"}, {"t": "UHCD", "d": "Unité d’hospitalisation de courte durée (urgences)"}, {"t": "UIS", "d": "Unité d’isolement spécifique du SMIT"}, {"t": "UN 3373", "d": "Triple emballage réglementaire des échantillons biologiques (catégorie B)"}, {"t": "UU", "d": "Usage unique"}];
   openGloss = ()=>{ this.setState({glossQ:''}); this.openTool('gloss'); };
   setGlossQ = (e)=>this.setState({glossQ:e.target.value});
   glossVals(){ const q=this.norm(this.state.glossQ||'').trim(); const L=this.GLOSS.filter(g=>!q||this.norm(g.t+' '+g.d).indexOf(q)>=0);
     return { glossItems:L, glossNone:L.length===0, glossQ:this.state.glossQ||'', setGlossQ:this.setGlossQ, openGloss:this.openGloss, notGloss:this.state.screen!=='gloss' }; }
+
+  syncVals(){ const s=this.state, off=(typeof navigator!=='undefined'&&navigator.onLine===false)||s.online===false, fail=!!s.syncFail, ok=!!s.remoteFhv&&!fail;
+    const fmt=(d)=>{ const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||''); return m?m[3]+'/'+m[2]+'/'+m[1]:d; };
+    let txt, warn;
+    if(ok){ txt='Zones à risque à jour'+(s.remoteMeta&&s.remoteMeta.updated?' · '+fmt(s.remoteMeta.updated):''); warn=false; }
+    else if(off||fail){ txt=(off?'Hors connexion':'Zones non synchronisées')+' — liste intégrée du 19/10/2026'; warn=true; }
+    else { txt='Vérification des zones à risque…'; warn=false; }
+    return { syncTxt:txt, syncBox:'display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 11px;border-radius:10px;font-size:12px;line-height:1.4;cursor:pointer;'+(warn?'background:#fffbeb;border:1px solid #fcd34d;color:#92400e':'background:#f0fdf4;border:1px solid #bbf7d0;color:#166534'),
+      syncIco:this.P[warn?'ia_alert_triangle':'ig_world'] }; }
+
+  // Orientation par pays de séjour (table validée par l'infectiologue REB)
+  PAYS_AG = {eb:['Ebola','FHV · groupe 4',21],mb:['Marburg','FHV · groupe 4',21],la:['Lassa','FHV · groupe 4',21],fh:['FHCC','FHV · groupe 4 · tiques',14],me:['MERS-CoV','Respiratoire · groupe 3',14],mp:['Mpox clade I','Éruptif',21],fv:['Fièvre de la vallée du Rift','Zoonose · bétail, moustiques',6],ha:['Hantavirus','Zoonose · rongeurs',42],pe:['Peste','Zoonose · puces, rongeurs',7]};
+  PAYS = {'RDC':['eb','mb','la','mp','fv'],'Ouganda':['mb','mp','fv'],'Kenya':['mb','fv'],'Éthiopie':['mb','fv'],'Tanzanie':['mb','fv'],'Rwanda':['mb','mp','fv'],'Burundi':['mp','fv'],'Rép. centrafricaine':['la','mp','fv'],'Guinée équatoriale':['mb','fv'],'Angola':['mb','fv'],'Afrique du Sud':['mb','fv'],'Nigeria':['la','fv'],'Sierra Leone':['la','fv'],'Libéria':['la','fv'],'Guinée':['la','mb','fv'],'Bénin':['la','fv'],'Togo':['la','fv'],'Ghana':['la','mb','fv'],'Mali':['la','fv'],'Cameroun':['la','fv'],'Sénégal':['fv'],'Madagascar':['pe','mp','ha'],'Comores / Mayotte':[],'Arabie saoudite':['me','fh','fv'],'Yémen':['me','fh','fv'],'Émirats arabes unis':['me','fh'],'Qatar':['me','fh'],'Oman':['me','fh'],'Koweït':['me','fh'],'Bahreïn':['me','fh'],'Turquie':['fh'],'Géorgie':['fh'],'Bulgarie / Grèce / Albanie':['fh','ha'],'Espagne / Portugal':['fh'],'Russie / Ukraine':['fh','ha'],'Europe du Nord et du Centre':['ha'],'Chine / Corée':['ha'],'Argentine / Chili':['ha'],'Guyane':['ha'],'Autre pays':null};
+  openPays = ()=>{ this.setState({pays:'',paysJ:''}); this.openTool('pays'); };
+  paysGo(k){ const m={eb:()=>this.startFhv('eb'),mb:()=>this.startFhv('marburg'),la:()=>this.startFhv('lassa'),fh:()=>this.startFhv('fhcc'),me:()=>this.startMers(),mp:()=>this.startMpox(),fv:()=>this.startGx('fvr'),ha:()=>this.startGx('hanta'),pe:()=>this.startGx('peste')}; this.setState({toolStack:[]}); (m[k]||(()=>{}))(); }
+  paysVals(){ const s=this.state, c=s.pays||'', jv=String(s.paysJ==null?'':s.paysJ).trim(), j=jv===''?null:Number(jv), L=c?this.PAYS[c]:undefined;
+    const items=(L||[]).map(k=>{ const a=this.PAYS_AG[k], ok=(j==null||isNaN(j))?true:j<=a[2];
+      return { n:a[0], d:a[1]+' · fenêtre '+(k==='ha'?'1 à 6 semaines':a[2]+' j'), ok, badge:(j==null||isNaN(j))?'À évaluer':(ok?'Dans la fenêtre':'Hors délai'),
+        bst:'flex-shrink:0;font-size:12px;font-weight:600;border-radius:8px;padding:4px 9px;'+(ok?'background:#fee2e2;color:#991b1b':'background:#eef2f6;color:#5b6b7e'), onClick:()=>this.paysGo(k) }; }).sort((x,y)=>y.ok-x.ok);
+    return { paysOpts:[{v:'',l:'Choisir un pays…'}].concat(Object.keys(this.PAYS).map(k=>({v:k,l:k}))), paysVal:c, paysJ:jv,
+      setPays:(e)=>this.setState({pays:e.target.value}), setPaysJ:(e)=>this.setState({paysJ:e.target.value}), openPays:this.openPays,
+      paysItems:items, paysHas:items.length>0, paysNone:Array.isArray(L)&&L.length===0, paysOther:L===null, paysEmpty:!c,
+      paysErr:(jv!==''&&(isNaN(j)||j<0))?'Indiquez un nombre de jours (0 ou plus).':'' }; }
+  zoneLabel(){ const s=this.state, k=s.agent||'eb', m=s.remoteMeta||{}, fmt=(d)=>{ const x=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||''); return x?x[3]+'/'+x[2]+'/'+x[1]:d; };
+    const DEF={eb:'Zones intégrées — liste SpF du 19/10/2026 · fiche COREB Ebola du 28/10/2026',marburg:'Zones intégrées — fiche COREB Marburg du 31/07/2026',lassa:'Zones intégrées — fiche COREB Lassa du 31/07/2026',fhcc:'Zones intégrées — fiche COREB FHCC'};
+    const synced=s.remoteFhv&&s.remoteFhv[k];
+    if(!synced) return DEF[k]||DEF.eb;
+    if(k==='eb') return 'Zones synchronisées — '+(m.source||'source distante')+(m.updated?' · màj '+fmt(m.updated):'');
+    const p=(m.per||{})[k]||{}; return 'Zones synchronisées — '+(p.source||'source distante')+(p.updated?' · màj '+fmt(p.updated):''); }
   setResult(r){ this.setState({lastResult:r}); }
   now(){ const d=new Date(); const p=n=>String(n).padStart(2,'0'); return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' '+p(d.getHours())+'h'+p(d.getMinutes()); }
 
@@ -1816,10 +1941,12 @@ class Component extends DCLogic {
   ebCritNext = ()=>{ if(this.state.ebVA.length>0||this.state.ebVB||this.state.ebVC) this.go('eb_profil'); };
   ebProfilNext = ()=>{ if(this.state.ebSub){ const a=this.ag(); const ex=this.state.ebSub==='ex'; this.setResult({agentName:a.name,short:a.short,family:a.family,badge:'CAS POSSIBLE',kind:'red',date:this.now(),criteria:this.fhvCriteriaList().concat([ex?'Profil : excréteur / avéré':'Profil : non excréteur']),actions:this.FHV_ACTIONS}); this.go('eb_res'); } };
 
+  toggleZone(i){ this.setState(s=>{ const a=(s.ebZones||[]).slice(); const k=a.indexOf(i); k<0?a.push(i):a.splice(k,1); return {ebZones:a}; }); }
+  zoneNames(){ const a=this.ag(); return (this.state.ebZones||[]).slice().sort((x,y)=>x-y).map(i=>a.zones[i]).filter(Boolean).map(z=>z.name+(z.tag&&z.tag.indexOf('RDC')===0?' (RDC)':'')); }
   fhvCriteriaList(){
     const a=this.ag(); const out=[];
     const sl=this.fhvSymList(); const syms=this.state.ebSym.map(i=>sl[i]); if(syms.length) out.push('Clinique : '+syms.join(', '));
-    out.push('Séjour en zone de circulation ≤ '+a.window+' jours');
+    const zn=this.zoneNames(); out.push('Séjour en zone de circulation ≤ '+a.window+' jours'+(zn.length?' : '+zn.join(', '):''));
     const exps=this.state.ebVA.map(i=>this.fhvExpList()[i]); if(exps.length) out.push('Voie A : '+exps.join(' ; '));
     if(this.state.ebVB) out.push('Voie B : exposition impossible à évaluer');
     if(this.state.ebVC) out.push('Voie C : triade fièvre + signes généraux + hémorragie');
@@ -1834,7 +1961,7 @@ class Component extends DCLogic {
   meImmunoYes = ()=>{ this.setState({meClin:'severe'}); this.go('me_expo'); };
   meImmunoNo = ()=>{ this.mersImprobable('Immunodéprimé sans syndrome compatible'); };
   mersClinLabel(){ return {severe:'Tableau clinique sévère (SDRA / pneumopathie hypoxémiante)',ira:'Infection respiratoire aiguë (IRA)'}[this.state.meClin]||'Tableau compatible'; }
-  mersPossible = (expo)=>{ this.setResult({agentName:'MERS-CoV',short:'MERS-CoV',family:'Coronavirus',badge:'CAS POSSIBLE',kind:'red',date:this.now(),criteria:['Clinique : '+this.mersClinLabel(),'Exposition (14 j) : '+expo],actions:this.MERS_ACTIONS}); this.go('me_res_p'); };
+  mersPossible = (expo)=>{ const pc=(this.state.meCountries||[]); this.setResult({agentName:'MERS-CoV',short:'MERS-CoV',family:'Coronavirus',badge:'CAS POSSIBLE',kind:'red',date:this.now(),criteria:['Clinique : '+this.mersClinLabel(),'Exposition (14 j) : '+expo].concat(pc.length?['Pays concernés : '+pc.join(', ')]:[]),actions:this.MERS_ACTIONS}); this.go('me_res_p'); };
   mersImprobable = (why)=>{ this.setResult({agentName:'MERS-CoV',short:'MERS-CoV',family:'Coronavirus',badge:'CAS PEU PROBABLE',kind:'green',date:this.now(),criteria:[why],actions:['Précautions standard','Diagnostics différentiels respiratoires (grippe, SARS-CoV-2…)','Réévaluer si évolution ou nouvelle exposition']}); this.go('me_res_i'); };
   meExpoVoyage = ()=>this.mersPossible('Voyage / séjour en pays à risque');
   meExpoContact = ()=>this.mersPossible('Contact avec un cas possible / confirmé symptomatique');
@@ -1906,7 +2033,8 @@ class Component extends DCLogic {
     const ap=data.autres_pathogenes_reb||{};
     ['lassa','marburg','fhcc'].forEach(k=>{ if(ap[k]&&Array.isArray(ap[k].zones)) fhv[k]=ap[k].zones.map(mapZone); });
     if(Object.keys(fhv).length) out.fhv=fhv;
-    out.meta={updated:data.updated||'',source:data.source||'',version:data.source_version||''};
+    out.meta={updated:data.updated||'',source:data.source||'',version:data.source_version||'',per:{}};
+    ['lassa','marburg','fhcc'].forEach(k=>{ if(ap[k]) out.meta.per[k]={source:ap[k].source||'',updated:ap[k].updated||''}; });
     const mersSrc=ap.mers_cov||ap.mers;
     if(mersSrc&&Array.isArray(mersSrc.zones)) out.mers=mersSrc.zones.map(z=>z.name||z.country);
     if(ap.mpox&&Array.isArray(ap.mpox.zones)) out.mpox=ap.mpox.zones.map(z=>z.name||z.country);
@@ -1938,27 +2066,30 @@ class Component extends DCLogic {
 
   zoneCardStyles(z){ const high=z.risk==='high'; return { tag:z.tag, name:z.name, cap:z.cap,
     box:'background:#fff;border:1px solid #eceff3;border-left:3px solid '+(high?'#dc2626':'#ea9a3e')+';border-radius:12px;padding:11px 12px',
-    tagStyle:'font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:'+(high?'#c0392b':'#b06a16') }; }
+    tagStyle:'font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:'+(high?'#c0392b':'#b06a16') }; }
 
   renderVals(){
     const s=this.state, sc=s.screen, a=this.ag();
     const show={ gxClin:sc==='gx_clin', gxExpo:sc==='gx_expo', gxProf:sc==='gx_prof', gxResP:sc==='gx_res_p', gxResI:sc==='gx_res_i', home:sc==='home', ebClin:sc==='eb_clin', ebZone:sc==='eb_zone', ebCrit:sc==='eb_crit', ebProfil:sc==='eb_profil', ebRes:sc==='eb_res', ebNone:sc==='eb_none', ebExclu:sc==='eb_exclu',
       meIntro:sc==='me_intro', meClin:sc==='me_clin', meImmuno:sc==='me_immuno', meExpo:sc==='me_expo', meResP:sc==='me_res_p', meResI:sc==='me_res_i',
       mpIntro:sc==='mp_intro', mpClin:sc==='mp_clin', mpEpi:sc==='mp_epi', mpResP:sc==='mp_res_p', mpResI:sc==='mp_res_i',
-      fiche:sc==='fiche', contacts:sc==='contacts', settings:sc==='settings', interp:sc==='interp', spf:sc==='spf', gloss:sc==='gloss' };
+      fiche:sc==='fiche', contacts:sc==='contacts', settings:sc==='settings', interp:sc==='interp', spf:sc==='spf', gloss:sc==='gloss', pays:sc==='pays' };
     const isEb=sc.indexOf('eb_')===0, isMe=sc.indexOf('me_')===0, isMp=sc.indexOf('mp_')===0;
     const isGx=sc.indexOf('gx_')===0;
-    const barTitle = sc==='gloss'?'Abréviations':isGx?this.gxA().short:sc==='home'?'Triage REB': isEb?(a.short+' · FHV'): isMe?'MERS-CoV': isMp?'Mpox / Variole': sc==='fiche'?'Fiche résumé': sc==='contacts'?'Contacts d\u2019urgence': sc==='interp'?'Questions traduites': sc==='spf'?'Questionnaire SPF':'Zones & paramètres';
+    const barTitle = sc==='pays'?'Fièvre au retour':sc==='gloss'?'Abréviations':isGx?this.gxA().short:sc==='home'?'Triage REB': isEb?(a.short+' · FHV'): isMe?'MERS-CoV': isMp?'Mpox / Variole': sc==='fiche'?'Fiche résumé': sc==='contacts'?'Contacts d\u2019urgence': sc==='interp'?'Questions traduites': sc==='spf'?'Questionnaire SPF':'Zones & paramètres';
     const etab=this.props.etablissement||'CHU de La Réunion';
-    const barSub = sc==='gloss'?'Sigles et termes utilisés dans l’application':isGx?this.gxA().name:sc==='home'?(etab+' · SMIT — Unité REB'): isEb?a.name: isMe?'Coronavirus respiratoire': isMp?'Orthopoxvirose éruptive': sc==='fiche'?'À imprimer / partager': sc==='contacts'?'Astreintes REB / ESR': sc==='interp'?'Anglais · Lingala — aide à l\u2019entretien': sc==='spf'?this.spfDef().bar:'Définition de cas';
+    const barSub = sc==='pays'?'Quel agent selon le pays de séjour ?':sc==='gloss'?'Sigles et termes utilisés dans l’application':isGx?this.gxA().name:sc==='home'?(etab+' · SMIT — Unité REB'): isEb?a.name: isMe?'Coronavirus respiratoire': isMp?'Orthopoxvirose éruptive': sc==='fiche'?'À imprimer / partager': sc==='contacts'?'Astreintes REB / ESR': sc==='interp'?'Anglais · Lingala — aide à l\u2019entretien': sc==='spf'?this.spfDef().bar:'Définition de cas';
 
-    const stepNames=['Clinique','Zone','Critères','Profil'];
-    const ebCur={eb_clin:0,eb_zone:1,eb_crit:2,eb_profil:3,eb_res:3}[sc];
+    let stepNames=['Clinique','Zone','Critères','Profil'], ebCur={eb_clin:0,eb_zone:1,eb_crit:2,eb_profil:3,eb_res:3}[sc];
+    if(isMe){ stepNames=['Clinique','Exposition','Résultat']; ebCur={me_clin:0,me_immuno:0,me_expo:1,me_res_p:2,me_res_i:2}[sc]; }
+    else if(isMp){ stepNames=['Tableau','Lien épidémio','Résultat']; ebCur={mp_clin:0,mp_epi:1,mp_res_p:2,mp_res_i:2}[sc]; }
+    else if(isGx){ const fv=this.gxA().prof; stepNames=fv?['Clinique','Exposition',(s.gx==='peste'?'Forme':'Profil'),'Résultat']:['Clinique','Exposition','Résultat']; ebCur={gx_clin:0,gx_expo:1,gx_prof:2,gx_res_p:fv?3:2,gx_res_i:fv?3:2}[sc]; }
+    const lastStep=stepNames.length-1;
     const ebSteps=stepNames.map((l,i)=>{ const st=i<ebCur?'done':i===ebCur?'active':'todo'; const active=st!=='todo';
       return { l, mark: st==='done'?'✓':String(i+1),
         dot:'width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;position:relative;z-index:1;border:1.5px solid '+(active?'#0057a8':'#cbd5e1')+';background:'+(active?'#0057a8':'#fff')+';color:'+(active?'#fff':'#94a3b5'),
-        lab:'font-size:10px;margin-top:5px;line-height:1.1;text-align:center;color:'+(active?'#0057a8':'#a0aec0')+';font-weight:'+(active?'600':'400'),
-        line: i===3?'display:none':'position:absolute;top:13px;left:50%;width:100%;height:2px;z-index:0;background:'+(i<ebCur?'#0057a8':'#e2e8f0') }; });
+        lab:'font-size:12px;margin-top:5px;line-height:1.1;text-align:center;color:'+(active?'#0057a8':'#a0aec0')+';font-weight:'+(active?'600':'400'),
+        line: i===lastStep?'display:none':'position:absolute;top:13px;left:50%;width:100%;height:2px;z-index:0;background:'+(i<ebCur?'#0057a8':'#e2e8f0') }; });
 
     const meCur={me_clin:1,me_immuno:1,me_expo:2,mp_clin:1,mp_epi:2}[sc]||0;
     const meSteps=isMp?2:3;
@@ -1972,7 +2103,11 @@ class Component extends DCLogic {
     const primaryOn='flex:1.4;padding:14px;border-radius:14px;border:none;text-align:center;font-size:13.5px;font-weight:600;color:#fff;cursor:pointer;background:#0057a8;box-shadow:0 2px 8px rgba(0,87,168,.25)';
     const primaryOff='flex:1.4;padding:14px;border-radius:14px;border:none;text-align:center;font-size:13.5px;font-weight:600;color:#fff;background:#b9c4d2;cursor:not-allowed';
 
-    const ebZoneCards=a.zones.map(z=>this.zoneCardStyles(z));
+    const ebZoneCards=a.zones.map((z,i)=>{ const c=this.zoneCardStyles(z), on=(s.ebZones||[]).includes(i);
+      if(on) c.box=c.box.replace('background:#fff;border:1px solid #eceff3','background:#eaf2fb;border:1.5px solid #0057a8')+';box-shadow:0 0 0 1px #0057a8 inset';
+      c.box+=';cursor:pointer;position:relative';
+      return Object.assign(c,{ onClick:()=>this.toggleZone(i), mk:on?'✓':'', mkStyle:'position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;background:'+(on?'#0057a8':'transparent')+';border:1.5px solid '+(on?'#0057a8':'#cbd5e1') }); });
+    const nZ=(s.ebZones||[]).length;
 
     const ex=s.ebSub==='ex';
     const ebHeroStyle='border-radius:16px;padding:20px 18px;text-align:center;background:'+(ex?'#fef2f2':'#fffbeb')+';border:1px solid '+(ex?'#fecaca':'#fde68a');
@@ -1997,7 +2132,7 @@ class Component extends DCLogic {
     const allFhvZones=Object.keys(this.FHV).map(k=>{ const f=this.FHV[k]; const rz=s.remoteFhv&&s.remoteFhv[k]; const zones=(rz||f.zones).map(z=>this.zoneCardStyles(z));
       return { short:f.short, windowTxt:String(f.window), zones, isEbola:(k==='eb'), dot:'width:7px;height:7px;border-radius:50%;background:'+f.color+';display:inline-block' }; });
 
-    const zoneStatusStyle='font-size:11.5px;line-height:1.5;margin-top:9px;color:'+(s.zoneStatusKind==='err'?'#b3322a':s.zoneStatusKind==='ok'?'#15803d':'#64748b')+(s.zoneStatus?'':';display:none');
+    const zoneStatusStyle='font-size:12px;line-height:1.5;margin-top:9px;color:'+(s.zoneStatusKind==='err'?'#b3322a':s.zoneStatusKind==='ok'?'#15803d':'#64748b')+(s.zoneStatus?'':';display:none');
 
     // fiche
     const lr=s.lastResult;
@@ -2005,7 +2140,7 @@ class Component extends DCLogic {
     const bc=lr?(badgeColors[lr.kind]||badgeColors.red):badgeColors.red;
     const fiche = {
       agentName: lr?lr.agentName:'—', family: lr?lr.family:'—', date: lr?lr.date:'—', badge: lr?lr.badge:'—',
-      badgeStyle:'flex-shrink:0;font-size:10.5px;font-weight:700;letter-spacing:.4px;padding:6px 11px;border-radius:20px;color:'+bc[0]+';background:'+bc[1]+';border:1px solid '+bc[2],
+      badgeStyle:'flex-shrink:0;font-size:12px;font-weight:700;letter-spacing:.4px;padding:6px 11px;border-radius:20px;color:'+bc[0]+';background:'+bc[1]+';border:1px solid '+bc[2],
       criteria: lr?lr.criteria:[], actions: lr?lr.actions:[],
       hasCriteria: !!(lr&&lr.criteria&&lr.criteria.length), noCriteria: !(lr&&lr.criteria&&lr.criteria.length)
     };
@@ -2051,7 +2186,7 @@ class Component extends DCLogic {
 
     const merZones = (s.remoteMers&&s.remoteMers.length)?s.remoteMers:this.MERZ;
 
-    const srcBadge=(c)=>'flex-shrink:0;width:46px;text-align:center;font-size:9.5px;font-weight:700;letter-spacing:.2px;color:#fff;background:'+c+';border-radius:8px;padding:5px 4px;line-height:1.15';
+    const srcBadge=(c)=>'flex-shrink:0;width:46px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.2px;color:#fff;background:'+c+';border-radius:8px;padding:5px 4px;line-height:1.15';
     const sources=[
       {tag:'SpF',name:'Santé publique France — définitions de cas (MDO)',note:'Référence nationale : MERS, Mpox, FHCC, FHV',url:'https://www.santepubliquefrance.fr/maladies-a-declaration-obligatoire',badge:srcBadge('#0057a8')},
       {tag:'ECDC',name:'ECDC — Communicable Disease Threats Report',note:'Bulletin hebdomadaire des menaces (UE/monde)',url:'https://www.ecdc.europa.eu/en/publications-and-data/monitoring/weekly-threats-reports',badge:srcBadge('#0d7a8a')},
@@ -2062,8 +2197,8 @@ class Component extends DCLogic {
     ];
 
     const refDot=(c)=>'width:9px;height:9px;border-radius:50%;flex-shrink:0;background:'+c;
-    const chip='font-size:11px;font-weight:600;color:#0057a8;background:#eaf2fb;border-radius:8px;padding:5px 9px;text-decoration:none;white-space:nowrap';
-    const chip2='font-size:11px;font-weight:600;color:#475569;background:#f1f4f8;border-radius:8px;padding:5px 9px;text-decoration:none;white-space:nowrap';
+    const chip='font-size:12px;font-weight:600;color:#0057a8;background:#eaf2fb;border-radius:8px;padding:5px 9px;text-decoration:none;white-space:nowrap';
+    const chip2='font-size:12px;font-weight:600;color:#475569;background:#f1f4f8;border-radius:8px;padding:5px 9px;text-decoration:none;white-space:nowrap';
     const COREB_FHV='https://www.coreb.infectiologie.com/fr/fievres-hemorragiques-virales-fhv.html';
     const COREB_FHCC='https://www.coreb.infectiologie.com/fr/fievre-hemorragique-de-crimee-congo-fhcc.html';
     const COREB_MPOX='https://www.coreb.infectiologie.com/fr/fiches-pratiques.html';
@@ -2091,14 +2226,15 @@ class Component extends DCLogic {
       veille: this.props.veille!==false,
       back:this.back, goHome:this.goHome, goContacts:this.goContacts, goSettings:this.goSettings, goFiche:this.goFiche,
       startMers:this.startMers, startMpox:this.startMpox, restart:this.restart, fhvCards, ag:{short:a.short,name:a.name,family:a.family,windowTxt:String(a.window)},
-      zoneUpdate:(s.remoteFhv?('Zones synchronisées'+(s.remoteMeta&&s.remoteMeta.source?' — '+s.remoteMeta.source+(s.remoteMeta.version?' ('+s.remoteMeta.version+')':''):'')+(s.remoteMeta&&s.remoteMeta.updated?' · màj '+s.remoteMeta.updated:'')):'Zones intégrées — liste SpF du 19/10/2026 · fiche COREB Ebola du 28/10/2026'),
+      zoneUpdate:this.zoneLabel(),
 
-      showStepper: ['eb_clin','eb_zone','eb_crit','eb_profil','eb_res'].includes(sc), ebSteps,
-      showMeProg: ['me_clin','me_immuno','me_expo','mp_clin','mp_epi'].includes(sc), meDots,
+      showStepper: ['eb_clin','eb_zone','eb_crit','eb_profil','eb_res','me_clin','me_immuno','me_expo','me_res_p','me_res_i','mp_clin','mp_epi','mp_res_p','mp_res_i','gx_clin','gx_expo','gx_prof','gx_res_p','gx_res_i'].includes(sc), ebSteps,
+      showFab: !['home','contacts','gloss','settings'].includes(sc), ...this.syncVals(),
+      showMeProg: false, meDots,
 
       ebSymItems, ebClinNone:this.ebClinNone, ebClinNext:this.ebClinNext,
       ebClinLabel: nSym+' critère'+(nSym!==1?'s':'')+' — Continuer', ebClinBtn: nSym>0?primaryOn:primaryOff,
-      ebZoneCards, ebZoneNo:this.ebZoneNo, ebZoneYes:this.ebZoneYes,
+      ebZoneCards, ebZoneNo:this.ebZoneNo, ebZoneYes:this.ebZoneYes, ebZoneYesLbl:nZ?('Oui — '+nZ+' zone'+(nZ>1?'s':'')):('Oui — ≤ '+a.window+' j'),
       ebExpItems, toggleVB:this.toggleVB, toggleVC:this.toggleVC,
       vbStyle:this.chkStyle(s.ebVB), vbCb:this.chkBox(s.ebVB), vbMark:s.ebVB?'✓':'',
       vcStyle:this.chkStyle(s.ebVC), vcCb:this.chkBox(s.ebVC), vcMark:s.ebVC?'✓':'',
@@ -2114,6 +2250,8 @@ class Component extends DCLogic {
       contactRows,
 
       merZones, merEpi:this.MER_EPI,
+      meCountryChips:merZones.map(z=>{ const on=(s.meCountries||[]).includes(z); return { l:(on?'✓ ':'')+z, onClick:()=>this.setState(st=>{ const a=(st.meCountries||[]).slice(); const k=a.indexOf(z); k<0?a.push(z):a.splice(k,1); return {meCountries:a}; }),
+        st:'border-radius:20px;padding:7px 12px;font-size:12.5px;font-weight:600;cursor:pointer;user-select:none;border:1.5px solid #0d9488;'+(on?'background:#0d9488;color:#fff':'background:#fff;color:#0f766e') }; }),
       meStart:this.meStart, meClinSevere:this.meClinSevere, meClinIra:this.meClinIra, meClinImmuno:this.meClinImmuno, meClinNone:this.meClinNone,
       meImmunoYes:this.meImmunoYes, meImmunoNo:this.meImmunoNo, meSevere: s.meClin==='severe',
       meExpoLead: s.meClin==='severe'?'Tableau sévère : une seule exposition suffit (séjour/voyage compris).':'IRA : il faut au moins une exposition à risque parmi les suivantes.',

@@ -64,27 +64,15 @@
   "autres_pathogenes_reb": {
     "lassa": {
       "label": "Fièvre de Lassa",
-      "source": "Zones d'endémie OMS / INRS",
-      "source_url": "https://www.inrs.fr/dam/eficatt/FicheEficatt/EFICATT_Fi%C3%A8vres-H%C3%A9morragiques-Virales-5.pdf",
-      "updated": "2026-06-25",
-      "note": "⚠ Zones d'endémie stable — pas de liste d'alerte dynamique maintenue par SPF comme pour Ebola. À utiliser comme repère géographique, pas comme zone d'alerte active.",
+      "source": "Fiche COREB FHV Lassa (31/07/2026)",
+      "source_url": "https://www.coreb.infectiologie.com/UserFiles/File/procedures/20260731-fiche-coreb-fhv-lassa.pdf",
+      "updated": "2026-11-29",
+      "note": "Endémie au Nigeria et dans certaines parties de l’Afrique de l’Ouest (rat plurimammaire) ; autres pays : cas signalés selon la fiche COREB du 31/07/2026.",
       "zones": [
         {
           "country": "Nigeria",
           "type": "country",
           "name": "Nigeria",
-          "risk": "high"
-        },
-        {
-          "country": "Guinée",
-          "type": "country",
-          "name": "Guinée",
-          "risk": "high"
-        },
-        {
-          "country": "Libéria",
-          "type": "country",
-          "name": "Libéria",
           "risk": "high"
         },
         {
@@ -94,10 +82,16 @@
           "risk": "high"
         },
         {
-          "country": "Ghana",
+          "country": "Libéria",
           "type": "country",
-          "name": "Ghana",
-          "risk": "medium"
+          "name": "Libéria",
+          "risk": "high"
+        },
+        {
+          "country": "Guinée",
+          "type": "country",
+          "name": "Guinée",
+          "risk": "high"
         },
         {
           "country": "Bénin",
@@ -110,28 +104,46 @@
           "type": "country",
           "name": "Togo",
           "risk": "medium"
+        },
+        {
+          "country": "Ghana",
+          "type": "country",
+          "name": "Ghana",
+          "risk": "medium"
+        },
+        {
+          "country": "Mali",
+          "type": "country",
+          "name": "Mali",
+          "risk": "medium"
+        },
+        {
+          "country": "Cameroun",
+          "type": "country",
+          "name": "Cameroun",
+          "risk": "medium"
+        },
+        {
+          "country": "Rép. centrafricaine",
+          "type": "country",
+          "name": "Rép. centrafricaine",
+          "risk": "medium"
+        },
+        {
+          "country": "RDC",
+          "type": "country",
+          "name": "RDC",
+          "risk": "medium"
         }
       ]
     },
     "marburg": {
       "label": "Maladie à virus Marburg",
-      "source": "OMS — historique des foyers (pas de zone à risque dynamique SPF)",
-      "source_url": "https://www.santepubliquefrance.fr/content/download/44118/document_file/fievre-hemorragique-virus-marburg.pdf",
-      "updated": "2026-06-25",
-      "note": "⚠ Pas de foyer actif confirmé connu à la date de mise à jour — à vérifier sur OMS/ECDC avant tout usage clinique. Liste basée sur les pays ayant eu des foyers historiques (les plus récents : Rwanda 2024, Tanzanie/Guinée équatoriale 2023, Ghana 2022).",
+      "source": "Fiche COREB FHV Marburg (31/07/2026)",
+      "source_url": "https://www.coreb.infectiologie.com/UserFiles/File/procedures/20260731-fiche-coreb-fhv-marburg.pdf",
+      "updated": "2026-11-29",
+      "note": "Pays cités par la fiche COREB du 31/07/2026 ; pas d’épidémie en cours mentionnée (Éthiopie : épidémie déclarée terminée le 26/01/2026).",
       "zones": [
-        {
-          "country": "Ouganda",
-          "type": "country",
-          "name": "Ouganda",
-          "risk": "medium"
-        },
-        {
-          "country": "Guinée équatoriale",
-          "type": "country",
-          "name": "Guinée équatoriale",
-          "risk": "medium"
-        },
         {
           "country": "Tanzanie",
           "type": "country",
@@ -145,9 +157,57 @@
           "risk": "medium"
         },
         {
+          "country": "Éthiopie",
+          "type": "country",
+          "name": "Éthiopie",
+          "risk": "medium"
+        },
+        {
+          "country": "Ouganda",
+          "type": "country",
+          "name": "Ouganda",
+          "risk": "medium"
+        },
+        {
+          "country": "Kenya",
+          "type": "country",
+          "name": "Kenya",
+          "risk": "medium"
+        },
+        {
+          "country": "RDC",
+          "type": "country",
+          "name": "RDC",
+          "risk": "medium"
+        },
+        {
+          "country": "Angola",
+          "type": "country",
+          "name": "Angola",
+          "risk": "medium"
+        },
+        {
+          "country": "Guinée équatoriale",
+          "type": "country",
+          "name": "Guinée équatoriale",
+          "risk": "medium"
+        },
+        {
+          "country": "Guinée",
+          "type": "country",
+          "name": "Guinée",
+          "risk": "medium"
+        },
+        {
           "country": "Ghana",
           "type": "country",
           "name": "Ghana",
+          "risk": "medium"
+        },
+        {
+          "country": "Afrique du Sud",
+          "type": "country",
+          "name": "Afrique du Sud",
           "risk": "medium"
         }
       ]
