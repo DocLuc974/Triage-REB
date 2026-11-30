@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-29",
-  "source": "Liste SpF des zones à risque Ebola Bundibugyo (19/10/2026) · fiche COREB Ebola (28/10/2026)",
+  "updated": "2026-11-30",
+  "source": "Fiche COREB - Ebola",
   "source_url": "https://www.coreb.infectiologie.com/UserFiles/File/procedures/2025118-fiche-coreb-fhv-ebola.pdf",
   "source_version": "19 octobre 2026",
   "zones": [
@@ -50,14 +50,14 @@
       "country": "RDC",
       "type": "province",
       "name": "Nord-Ubangi",
-      "capital": "Gbadolite",
+      "capital": "",
       "risk": "high"
     },
     {
       "country": "RDC",
       "type": "province",
       "name": "Sud-Ubangi",
-      "capital": "Gemena",
+      "capital": "",
       "risk": "high"
     }
   ],
