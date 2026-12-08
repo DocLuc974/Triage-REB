@@ -1,8 +1,8 @@
-name: Surveillance sources REB (FHV, MERS-CoV, Mpox)
+name: Surveillance zones a risque Ebola (COREB + SpF)
 
 on:
   schedule:
-    - cron: '0 5 * * 1'   # Tous les lundis a 05h00 UTC (~09h00 La Reunion)
+    - cron: '0 5 * * *'   # Tous les jours a 05h00 UTC (~09h00 La Reunion)
   workflow_dispatch: {}    # Lancement manuel depuis l'onglet Actions
 
 permissions:
@@ -22,24 +22,26 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Installer pdf-parse
-        run: npm i pdf-parse@1.1.1 --no-save
+      - name: Installer les lecteurs PDF (pdftotext + pdf-parse en secours)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          npm i pdf-parse@1.1.1 --no-save
 
-      - name: Verifier la fiche COREB et proposer la mise a jour
+      - name: Lire la fiche COREB et la liste SpF, comparer, proposer la mise a jour
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node .github/scripts/watch-sources.mjs
+        run: |
+          echo "Proposition automatique (fiche COREB + liste SpF concordantes). Relire le diff avant de fusionner." > watch-summary.md
+          node .github/scripts/watch-sources.mjs
 
-      - name: Ouvrir une Pull Request si le JSON a change
+      # La PR n'est ouverte que si zones-multi-pathogenes.json a change (ajout OU retrait de zones).
+      - name: Ouvrir une Pull Request si la liste a change
         uses: peter-evans/create-pull-request@v6
         with:
-          commit-message: "maj: zones Ebola depuis fiche COREB"
+          commit-message: "maj: zones Ebola (fiche COREB + liste SpF)"
           branch: maj-zones-auto
           delete-branch: true
           title: "Zones a risque Ebola - a valider"
-          body: |
-            Proposition automatique a partir de la fiche COREB Ebola.
-            Relire le diff de `zones-multi-pathogenes.json` avant de fusionner.
+          body-path: watch-summary.md
           add-paths: |
             zones-multi-pathogenes.json
-            watch-state.json
