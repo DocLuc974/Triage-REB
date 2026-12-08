@@ -1199,8 +1199,8 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
               </sc-for>
             </div>
 
-            <a href="https://www.santepubliquefrance.fr" target="_blank" style="display:flex;align-items:center;gap:8px;text-decoration:none;background:#eff6ff;border-radius:12px;padding:12px 14px;font-size:12.5px;font-weight:600;color:#1d4ed8">↗ Vérifier les zones actives — santepubliquefrance.fr</a>
-            <div style="font-size:12px;color:#5b6b7e;margin-top:11px;line-height:1.6">Données intégrées par défaut — Ebola : liste SpF du 19/10/2026 et fiche COREB du 28/10/2026 (utilisées hors connexion ou si la synchronisation échoue).</div>
+            <a href="https://www.coreb.infectiologie.com/fr/fiches-et-ressources-ebola.html" target="_blank" style="display:flex;align-items:center;gap:8px;text-decoration:none;background:#eff6ff;border-radius:12px;padding:12px 14px;font-size:12.5px;font-weight:600;color:#1d4ed8">↗ Vérifier les zones actives — COREB / SpF</a>
+            <div style="font-size:12px;color:#5b6b7e;margin-top:11px;line-height:1.6">Données intégrées par défaut — Ebola : liste SpF du 30/11/2026 et fiche COREB du 04/12/2026 (utilisées hors connexion ou si la synchronisation échoue).</div>
 
             <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#0f2d52;margin:20px 0 9px">Sources officielles — où mettre à jour les zones</div>
             <div style="display:flex;flex-direction:column;gap:8px">
@@ -1271,7 +1271,7 @@ class Component extends DCLogic {
   // Critères cliniques / expositions par agent — d'après fiches COREB Nationale
   FHV = {
     eb:{ short:'Ebola', name:'Maladie à virus Ebola', family:'Filovirus', window:21, color:'#dc2626', tint:'#fde0e0',
-      zones:[{tag:'RDC — Province',name:'Ituri',cap:'Bunia',risk:'high'},{tag:'RDC — Province',name:'Nord-Kivu',cap:'Goma',risk:'high'},{tag:'RDC — Province',name:'Sud-Kivu',cap:'Bukavu',risk:'high'},{tag:'RDC — Province',name:'Haut-Uélé',cap:'Isiro',risk:'high'},{tag:'RDC — Province',name:'Bas-Uélé',cap:'Buta',risk:'high'},{tag:'RDC — Province',name:'Tshopo',cap:'Kisangani',risk:'high'},{tag:'RDC — Province',name:'Nord-Ubangi',cap:'Gbadolite',risk:'high'},{tag:'RDC — Province',name:'Sud-Ubangi',cap:'Gemena',risk:'high'}] },
+      zones:[{tag:'RDC — Province',name:'Ituri',cap:'Bunia',risk:'high'},{tag:'RDC — Province',name:'Nord-Kivu',cap:'Goma',risk:'high'},{tag:'RDC — Province',name:'Haut-Uélé',cap:'Isiro',risk:'high'},{tag:'RDC — Province',name:'Bas-Uélé',cap:'Buta',risk:'high'},{tag:'RDC — Province',name:'Tshopo',cap:'Kisangani',risk:'high'},{tag:'RDC — Province',name:'Nord-Ubangi',cap:'Gbadolite',risk:'high'}] },
     marburg:{ short:'Marburg', name:'Maladie à virus Marburg', family:'Filovirus', window:21, color:'#b91c1c', tint:'#fbd5d5',
       zones:[{tag:'Afrique de l\u2019Est',name:'Tanzanie · Rwanda',cap:'Épidémies 2024-2025',risk:'medium'},{tag:'Afrique de l\u2019Est',name:'Éthiopie',cap:'Épidémie close le 26/01/2026',risk:'medium'},{tag:'Afrique centrale et de l\u2019Ouest',name:'Guinée équat. · Guinée',cap:'RDC · Angola',risk:'medium'},{tag:'Cas signalés',name:'Ouganda · Kenya',cap:'Ghana · Afr. du Sud',risk:'medium'}],
       sym:['Fièvre > 38 °C de début brutal','Asthénie','Algies diffuses / myalgies','Céphalées','Douleurs abdominales','Conjonctivite','Toux / dyspnée / douleur thoracique','Après J5 : dysphagie, odynophagie','Après J5 : diarrhées, vomissements','Syndrome hémorragique','Méningo-encéphalite / encéphalopathie (tardif)'],
@@ -1372,6 +1372,11 @@ class Component extends DCLogic {
   goSettings = ()=>this.go('settings');
   goFiche = ()=>this.go('fiche');
 
+  ebProv(){ const rz=this.state.remoteFhv&&this.state.remoteFhv.eb; const zs=rz||(this.FHV.eb&&this.FHV.eb.zones)||[]; return zs.filter(z=>z.tag!=='Pays à risque').map(z=>z.name); }
+  ipQ(q){ if(q.dyn!=='prov') return q; const P=this.ebProv(); const EN={'Nord-Kivu':'North Kivu','Sud-Kivu':'South Kivu'}, LN={'Nord-Kivu':'KIVU YA NORDI','Sud-Kivu':'SUD KIVU'};
+    return Object.assign({},q,{ fr:'Revenez-vous d’une des provinces suivantes de RDC : '+P.map(x=>x.toUpperCase()).join(' / ')+' ?',
+      en:'Have you returned from one of the following provinces of the Democratic Republic of the Congo: '+P.map(x=>EN[x]||x).join(' / ')+'?',
+      ln:'Bouti na moko ya bitúká oyo ya République démocratique du Congo : '+P.map(x=>LN[x]||x.toUpperCase()).join(' / ')+' ?' }); }
   ag(){ const f=this.FHV[this.state.agent]||this.FHV.eb; const rz=this.state.remoteFhv&&this.state.remoteFhv[this.state.agent]; return rz?Object.assign({},f,{zones:rz}):f; }
 
   startFhv = (k)=>{ this.setState({ebZones:[],ebLieu:'dom',agent:k,screen:'eb_clin',ebSym:[],ebVA:[],ebVB:false,ebVC:false,ebSub:null}); this.scrollTop(); };
@@ -1430,7 +1435,7 @@ class Component extends DCLogic {
       {fr:'Pouvez-vous répondre par oui ou par non aux questions que je vais vous poser, ou m’indiquer un chiffre précis ?', en:'Can you answer the questions I am going to ask you with yes or no, or give me an exact number?', ln:'Bokoki koyanola na “ɛɛ” to “te” na mituna oyo nakotuna bino, to kopesa motango ya sikisiki.'}]},
     {t:'Provenance & exposition', items:[
       {k:'pays', y:1, s:'Retour de RDC / Soudan du Sud', fr:'Revenez-vous de République démocratique du Congo ou du Soudan du Sud ?', en:'Have you returned from the Democratic Republic of the Congo or from South Sudan?', ln:'Bouti na République démocratique du Congo to Sud-Soudan ?'},
-      {k:'prov', y:1, s:'Province à risque de RDC', fr:'Revenez-vous d’une des provinces suivantes de RDC : ITURI / NORD-KIVU / SUD-KIVU / HAUT-UÉLÉ / BAS-UÉLÉ / TSHOPO / SUD-UBANGI / NORD-UBANGI ?', en:'Have you returned from one of the following provinces of the Democratic Republic of the Congo: Ituri / North Kivu / South Kivu / Haut-Uélé / Bas-Uélé / Tshopo / Sud-Ubangi / Nord-Ubangi?', ln:'Bouti na moko ya bitúká oyo ya République démocratique du Congo : ITURI / KIVU YA NORDI / SUD KIVU / HAUT-UÉLÉ / BAS-UÉLÉ / TSHOPO / SUD-UBANGI / NORD-UBANGI ?'},
+      {k:'prov', y:1, dyn:'prov', s:'Province à risque de RDC', fr:'', en:'', ln:''},
       {k:'jQuit', n:1, s:'Départ du pays (jours)', fr:'Depuis combien de jours avez-vous quitté ce pays ?', en:'How many days ago did you leave this country?', ln:'Mikolo boni bolongwa na mboka ?'},
       {k:'contact', y:1, s:'Contact avec un malade d’Ebola', fr:'Avez-vous rencontré un malade d’Ebola ?', en:'Have you been in contact with a person infected with Ebola?', ln:'Bokutanaki na mutu oyo azalaki na maladi ya Ebola ?'}]},
     {t:'Symptômes', items:[
@@ -1463,10 +1468,10 @@ class Component extends DCLogic {
       {k:'age', kind:'short', l:'Âge ou date de naissance'},
       {k:'nat', kind:'short', l:'Nationalité'},
       {k:'rgpd', kind:'choice', l:'Information RGPD délivrée au patient', opts:['Oui','Non']}]},
-    {t:'Provenance & voyage', note:'Zone à risque susceptible d’évoluer avec l’épidémie — vérifier la liste à jour.', items:[
+    {t:'Provenance & voyage', note:'Zone de circulation virale susceptible d’évoluer avec l’épidémie — vérifier la liste à jour.', items:[
       {k:'dDepart', kind:'date', l:'Date de départ vers la France'},
       {k:'dArrivee', kind:'date', l:'Date d’arrivée en France'},
-      {k:'lieux', kind:'chips', l:'Lieux fréquentés dans les 21 j avant les signes', opts:['Ituri','Nord-Kivu','Sud-Kivu','Haut-Uélé','Bas-Uélé','Tshopo','Sud-Ubangi','Nord-Ubangi','Autre']},
+      {k:'lieux', kind:'chips', l:'Lieux fréquentés dans les 21 j avant les signes', opts:[], dyn:'lieux'},
       {k:'lieuxP', kind:'long', l:'Zones de santé, communes, dates d’arrivée / départ'},
       {k:'symArr', kind:'onn', l:'Symptomatique à l’arrivée en France'},
       {k:'rapat', kind:'onn', l:'Rapatriement sanitaire'},
@@ -1508,7 +1513,7 @@ class Component extends DCLogic {
       {k:'bioP', kind:'long', l:'Hb, GB, PNN, lymphocytes, créatinine, transaminases', dep:'bio'},
       {k:'palu', kind:'choice', l:'Recherche de paludisme', opts:['Positif','Négatif','Non réalisée']},
       {k:'chimio', kind:'short', l:'Chimioprophylaxie antipalustre pendant le séjour (molécule)'}]},
-    {t:'Expositions à risque (21 j)', note:'Dans la zone à risque, au cours des 21 jours précédant le début des signes.', items:[
+    {t:'Expositions à risque (21 j)', note:'Dans la zone de circulation virale, au cours des 21 jours précédant le début des signes.', items:[
       {k:'contactMalade', kind:'onn', l:'Contact direct avec un malade hors soins (fluides, linge, même toit)'},
       {k:'contactP', kind:'long', l:'Symptômes, tableau compatible / confirmé, date du dernier contact', dep:'contactMalade'},
       {k:'pds', kind:'onn', l:'Professionnel de santé (y c. tradipraticien, laboratoire, brancardier)'},
@@ -1527,7 +1532,7 @@ class Component extends DCLogic {
       {k:'animauxP', kind:'long', l:'Rongeurs, chauves-souris, antilopes, primates… date et lieu du dernier contact', dep:'animaux'},
       {k:'labo', kind:'onn', l:'Travail en laboratoire (virus, primates, chauves-souris)'},
       {k:'laboP', kind:'short', l:'Laboratoire et type de travail', dep:'labo'},
-      {k:'sexe', kind:'onn', l:'Rapport sexuel avec une personne guérie d’Ebola'},
+      {k:'sexe', kind:'onn', l:'Rapport sexuel avec une personne guérie d’Ebola Bundibugyo'},
       {k:'sexeP', kind:'date', l:'Date du dernier rapport', dep:'sexe'},
       {k:'brousse', kind:'onn', l:'Séjour en brousse (diagnostics différentiels CNR)'},
       {k:'brousseP', kind:'short', l:'Pays et région', dep:'brousse'}]},
@@ -1675,7 +1680,7 @@ class Component extends DCLogic {
       {k:'aevP', kind:'long', l:'Niveau de risque, décision de traitement post-exposition', dep:'aev'}]}
   ];
   SPF_FORMS = {
-    eb:{ tab:'Ebola', label:'Ebola — classement', title:'Évaluation d’un patient suspect d’Ebola en vue de son classement', sub:'Trame Santé publique France · Ebola Bundibugyo, RDC · version du 19/10/2026. Remplir pendant l’entretien, puis copier le résumé (SPF, ARS, dossier).', head:'QUESTIONNAIRE DE CLASSEMENT — SUSPICION EBOLA', ver:'Trame SPF v. 19/10/2026', bar:'Classement Ebola · v. 19/10/2026', doc:'docs/questionnaire-classement-ebola-20261019.docx', docLabel:'Questionnaire officiel SPF (.docx) ↓' },
+    eb:{ tab:'Ebola', label:'Ebola — classement', title:'Évaluation d’un patient suspect d’Ebola en vue de son classement', sub:'Trame Santé publique France · Ebola Bundibugyo, RDC · version du 30/11/2026. Remplir pendant l’entretien, puis copier le résumé (SPF, ARS, dossier).', head:'QUESTIONNAIRE DE CLASSEMENT — SUSPICION EBOLA', ver:'Trame SPF v. 30/11/2026', bar:'Classement Ebola · v. 30/11/2026', doc:'docs/questionnaire-classement-ebola-20261130.docx', docLabel:'Questionnaire officiel SPF (.docx) ↓' },
     fhcc1:{ tab:'Fiche 1 · Cas', label:'FHCC fiche 1 — cas possible / confirmé', title:'FHCC — Fiche 1 · Questionnaire cas possible / confirmé', sub:'Trame Santé publique France · version du 10/06/2025. Cas possible : critère clinique ET critère épidémiologique. Cas confirmé : diagnostic posé par le CNR FHV.', head:'FHCC — FICHE 1 · QUESTIONNAIRE CAS POSSIBLE / CONFIRMÉ', ver:'Trame SpF v. 10/06/2025', bar:'FHCC fiche 1 · SpF 10/06/2025', doc:'docs/fhcc-fiche1-questionnaire-cas-possible-confirme-20250610.pdf', docLabel:'Fiche 1 officielle SpF (.pdf) ↓' },
     fhcc2:{ tab:'Fiche 2 · Contact', label:'FHCC fiche 2 — contact / co-exposé', title:'FHCC — Fiche 2 · Personne-contact ou co-exposée', sub:'Trame Santé publique France · version du 10/06/2025. Pour chaque personne-contact ou co-exposée d’un cas confirmé — suivi 14 j.', head:'FHCC — FICHE 2 · PERSONNE-CONTACT OU CO-EXPOSÉE', ver:'Trame SpF v. 10/06/2025', bar:'FHCC fiche 2 · SpF 10/06/2025', doc:'docs/fhcc-fiche2-questionnaire-contact-coexpose-20250610.pdf', docLabel:'Fiche 2 officielle SpF (.pdf) ↓' }
   };
@@ -1704,9 +1709,9 @@ class Component extends DCLogic {
     const s=this.state, ln=(s.lang||'ln')!=='en', ip=s.ip||{}, v=s.spf||{};
     const tab=(on)=>'flex:1;text-align:center;padding:10px;border-radius:10px;font-size:14px;font-weight:'+(on?'700':'500')+';cursor:pointer;color:'+(on?'#0f2d52':'#64748b')+';background:'+(on?'#fff':'transparent')+';box-shadow:'+(on?'0 1px 3px rgba(16,42,77,.12)':'none');
     const yesW=ln?'ɛɛ':'Yes', noW=ln?'te':'No';
-    const ipSections=this.IP.map(sec=>({ t:sec.t, items:sec.items.map(q=>({ tr:ln?q.ln:q.en, fr:q.fr, isYn:!!q.y, isNum:!!q.n, val:ip[q.k]||'',
+    const ipSections=this.IP.map(sec=>({ t:sec.t, items:sec.items.map(q0=>{ const q=this.ipQ(q0); return ({ tr:ln?q.ln:q.en, fr:q.fr, isYn:!!q.y, isNum:!!q.n, val:ip[q.k]||'',
       onInput:(e)=>this.setIpNum(q.k,e.target.value),
-      opts:q.y?[['Oui','Oui · '+yesW,'y'],['Non','Non · '+noW,'n'],['NSP','?','u']].map(o=>({ l:o[1], st:this.pill(ip[q.k]===o[0],o[2],true), onClick:()=>this.setIp(q.k,o[0]) })):[] })) }));
+      opts:q.y?[['Oui','Oui · '+yesW,'y'],['Non','Non · '+noW,'n'],['NSP','?','u']].map(o=>({ l:o[1], st:this.pill(ip[q.k]===o[0],o[2],true), onClick:()=>this.setIp(q.k,o[0]) })):[] }); }) }));
     const ipAnsList=[]; this.IP.forEach(sec=>sec.items.forEach(q=>{ if(q.k&&this.filled(ip[q.k])) ipAnsList.push({ q:q.s, a:ip[q.k]+(q.n?' j':'') }); }));
     const nums=ln?this.NUM_LN:this.NUM_EN;
     let tot=0, done=0; const open=s.spfOpen==null?0:s.spfOpen;
@@ -1718,7 +1723,7 @@ class Component extends DCLogic {
           const isOnn=it.kind==='onn', isCh=it.kind==='choice'||it.kind==='chips';
           let opts=[];
           if(isOnn) opts=[['Oui','y'],['Non','n'],['NSP','u']].map(o=>({ l:o[0], st:this.pill(x===o[0],o[1],false), onClick:()=>this.setSpf(it.k,o[0],true) }));
-          else if(it.kind==='chips') opts=it.opts.map(o=>({ l:o, st:this.pill((x||[]).indexOf(o)>=0,'b',false), onClick:()=>this.toggleChip(it.k,o) }));
+          else if(it.kind==='chips') opts=(it.dyn==='lieux'?this.ebProv().concat(['Autre']):it.opts).map(o=>({ l:o, st:this.pill((x||[]).indexOf(o)>=0,'b',false), onClick:()=>this.toggleChip(it.k,o) }));
           else if(it.kind==='choice') opts=it.opts.map(o=>({ l:o, st:this.pill(x===o,'b',false), onClick:()=>this.setSpf(it.k,o,true) }));
           return { l:lab, isRow:isOnn, isStack:isCh, isInput:it.kind==='short'||it.kind==='date', isLong:it.kind==='long', type:it.kind==='date'?'date':(it.type||'text'), val:x||'', ph:'', opts,
             onInput:(e)=>this.setSpf(it.k,e.target.value,false) }; }) }; });
@@ -1927,7 +1932,7 @@ class Component extends DCLogic {
     const fmt=(d)=>{ const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||''); return m?m[3]+'/'+m[2]+'/'+m[1]:d; };
     let txt, warn;
     if(ok){ txt='Zones à risque à jour'+(s.remoteMeta&&s.remoteMeta.updated?' · '+fmt(s.remoteMeta.updated):''); warn=false; }
-    else if(off||fail){ txt=(off?'Hors connexion':'Zones non synchronisées')+' — liste intégrée du 19/10/2026'; warn=true; }
+    else if(off||fail){ txt=(off?'Hors connexion':'Zones non synchronisées')+' — liste intégrée du 30/11/2026'; warn=true; }
     else { txt='Vérification des zones à risque…'; warn=false; }
     return { syncTxt:txt, syncBox:'display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 11px;border-radius:10px;font-size:12px;line-height:1.4;cursor:pointer;'+(warn?'background:#fffbeb;border:1px solid #fcd34d;color:#92400e':'background:#f0fdf4;border:1px solid #bbf7d0;color:#166534'),
       syncIco:this.P[warn?'ia_alert_triangle':'ig_world'] }; }
@@ -1946,7 +1951,7 @@ class Component extends DCLogic {
       paysItems:items, paysHas:items.length>0, paysNone:Array.isArray(L)&&L.length===0, paysOther:L===null, paysEmpty:!c,
       paysErr:(jv!==''&&(isNaN(j)||j<0))?'Indiquez un nombre de jours (0 ou plus).':'' }; }
   zoneLabel(){ const s=this.state, k=s.agent||'eb', m=s.remoteMeta||{}, fmt=(d)=>{ const x=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||''); return x?x[3]+'/'+x[2]+'/'+x[1]:d; };
-    const DEF={eb:'Zones intégrées — liste SpF du 19/10/2026 · fiche COREB Ebola du 28/10/2026',marburg:'Zones intégrées — fiche COREB Marburg du 31/07/2026',lassa:'Zones intégrées — fiche COREB Lassa du 31/07/2026',fhcc:'Zones intégrées — fiche COREB FHCC'};
+    const DEF={eb:'Zones intégrées — liste SpF du 30/11/2026 · fiche COREB Ebola du 04/12/2026',marburg:'Zones intégrées — fiche COREB Marburg du 31/07/2026',lassa:'Zones intégrées — fiche COREB Lassa du 31/07/2026',fhcc:'Zones intégrées — fiche COREB FHCC'};
     const synced=s.remoteFhv&&s.remoteFhv[k];
     if(!synced) return DEF[k]||DEF.eb;
     if(k==='eb') return 'Zones synchronisées — '+(m.source||'source distante')+(m.updated?' · màj '+fmt(m.updated):'');

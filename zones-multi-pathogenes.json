@@ -1,8 +1,8 @@
 {
-  "updated": "2026-11-30",
-  "source": "Fiche COREB - Ebola",
-  "source_url": "https://www.coreb.infectiologie.com/UserFiles/File/procedures/2025118-fiche-coreb-fhv-ebola.pdf",
-  "source_version": "19 octobre 2026",
+  "updated": "2026-12-08",
+  "source": "Liste SpF des zones à risque Ebola (30/11/2026) · fiche COREB Ebola (04/12/2026)",
+  "source_url": "https://www.coreb.infectiologie.com/fr/fiches-et-ressources-ebola.html",
+  "source_version": "30/11/2026",
   "zones": [
     {
       "country": "RDC",
@@ -16,13 +16,6 @@
       "type": "province",
       "name": "Nord-Kivu",
       "capital": "Goma",
-      "risk": "high"
-    },
-    {
-      "country": "RDC",
-      "type": "province",
-      "name": "Sud-Kivu",
-      "capital": "Bukavu",
       "risk": "high"
     },
     {
@@ -50,14 +43,7 @@
       "country": "RDC",
       "type": "province",
       "name": "Nord-Ubangi",
-      "capital": "",
-      "risk": "high"
-    },
-    {
-      "country": "RDC",
-      "type": "province",
-      "name": "Sud-Ubangi",
-      "capital": "",
+      "capital": "Gbadolite",
       "risk": "high"
     }
   ],
